@@ -6,7 +6,7 @@
   <a href="#how-to-use">How To Use</a> •
   <a href="#hreport">Report</a> •
   <a href="#logs">Logs</a> •
-  <a href="#license">License</a> •
+  <a href="#license">License</a>
 </p>
 
 ## About
@@ -56,7 +56,7 @@ I've made a [report](https://wandb.ai/aavalsamakin-hse-university/asr/reports/AS
 
 ## Logs
 
-You may want to take a look on a training logs of the final model 
+You may want to take a look on a [training logs](https://github.com/nairary/myasr/blob/master/final_train.log) of the final model 
 
 ## License
 
