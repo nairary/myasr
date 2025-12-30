@@ -1,0 +1,2346 @@
+0 (0.0%) records are longer than 30.0 seconds. Excluding them.
+1111 (0.4%) records are longer than 300 characters. Excluding them.
+Filtered 1111 (0.4%) records from dataset
+ConformerSmall(
+  (subsampling): ConvSubsampling(
+    (conv1): Conv2d(1, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    (linear): Linear(in_features=8192, out_features=256, bias=True)
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (pos_encoding): PositionalEncoding(
+    (dropout): Dropout(p=0.1, inplace=False)
+  )
+  (conformer_blocks): ModuleList(
+    (0-11): 12 x ConformerBlock(
+      (ff1): FeedForwardModule(
+        (layer_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        (linear1): Linear(in_features=256, out_features=1024, bias=True)
+        (swish): SiLU()
+        (dropout1): Dropout(p=0.1, inplace=False)
+        (linear2): Linear(in_features=1024, out_features=256, bias=True)
+        (dropout2): Dropout(p=0.1, inplace=False)
+      )
+      (mhsa): MultiHeadSelfAttentionModule(
+        (layer_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        (attention): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+        )
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+      (conv): ConvolutionModule(
+        (layer_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        (pointwise_conv1): Conv1d(256, 512, kernel_size=(1,), stride=(1,))
+        (glu): GLU(dim=1)
+        (depthwise_conv): Conv1d(256, 256, kernel_size=(31,), stride=(1,), padding=(15,), groups=256)
+        (batch_norm): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (swish): SiLU()
+        (pointwise_conv2): Conv1d(256, 256, kernel_size=(1,), stride=(1,))
+        (dropout): Dropout(p=0.1, inplace=False)
+      )
+      (ff2): FeedForwardModule(
+        (layer_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        (linear1): Linear(in_features=256, out_features=1024, bias=True)
+        (swish): SiLU()
+        (dropout1): Dropout(p=0.1, inplace=False)
+        (linear2): Linear(in_features=1024, out_features=256, bias=True)
+        (dropout2): Dropout(p=0.1, inplace=False)
+      )
+      (layer_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (output_projection): Linear(in_features=256, out_features=5001, bias=True)
+)
+============================================================
+All parameters: 22,250,633
+Trainable parameters: 22,250,633
+============================================================
+Mixed Precision (AMP) DISABLED
+Train Epoch: 1 [0/8780 (0%)] Loss: 48.562386
+Logged spectrograms: original shape torch.Size([32, 128, 1347]), augmented shape torch.Size([32, 128, 1347])
+Train Epoch: 1 [200/8780 (2%)] Loss: 20.436085
+Train Epoch: 1 [400/8780 (5%)] Loss: 15.201792
+Train Epoch: 1 [600/8780 (7%)] Loss: 10.382925
+Train Epoch: 1 [800/8780 (9%)] Loss: 7.657583
+Train Epoch: 1 [1000/8780 (11%)] Loss: 6.783097
+Train Epoch: 1 [1200/8780 (14%)] Loss: 6.716899
+Train Epoch: 1 [1400/8780 (16%)] Loss: 6.732538
+Train Epoch: 1 [1600/8780 (18%)] Loss: 6.770894
+Train Epoch: 1 [1800/8780 (21%)] Loss: 6.640399
+Train Epoch: 1 [2000/8780 (23%)] Loss: 6.623844
+Train Epoch: 1 [2200/8780 (25%)] Loss: 6.682189
+Train Epoch: 1 [2400/8780 (27%)] Loss: 6.669000
+Train Epoch: 1 [2600/8780 (30%)] Loss: 6.626761
+Train Epoch: 1 [2800/8780 (32%)] Loss: 6.639509
+Train Epoch: 1 [3000/8780 (34%)] Loss: 6.650222
+Train Epoch: 1 [3200/8780 (36%)] Loss: 6.682698
+Train Epoch: 1 [3400/8780 (39%)] Loss: 6.804465
+Train Epoch: 1 [3600/8780 (41%)] Loss: 6.770264
+Train Epoch: 1 [3800/8780 (43%)] Loss: 6.660966
+Train Epoch: 1 [4000/8780 (46%)] Loss: 6.674406
+Train Epoch: 1 [4200/8780 (48%)] Loss: 6.660995
+Train Epoch: 1 [4400/8780 (50%)] Loss: 6.547069
+Train Epoch: 1 [4600/8780 (52%)] Loss: 6.596545
+Train Epoch: 1 [4800/8780 (55%)] Loss: 6.789845
+Train Epoch: 1 [5000/8780 (57%)] Loss: 6.578286
+Train Epoch: 1 [5200/8780 (59%)] Loss: 6.625993
+Train Epoch: 1 [5400/8780 (62%)] Loss: 6.528619
+Train Epoch: 1 [5600/8780 (64%)] Loss: 6.424712
+Train Epoch: 1 [5800/8780 (66%)] Loss: 6.592509
+Train Epoch: 1 [6000/8780 (68%)] Loss: 6.363008
+Train Epoch: 1 [6200/8780 (71%)] Loss: 6.449275
+Train Epoch: 1 [6400/8780 (73%)] Loss: 6.325134
+Train Epoch: 1 [6600/8780 (75%)] Loss: 6.088678
+Train Epoch: 1 [6800/8780 (77%)] Loss: 6.004627
+Train Epoch: 1 [7000/8780 (80%)] Loss: 5.913879
+Train Epoch: 1 [7200/8780 (82%)] Loss: 5.644403
+Train Epoch: 1 [7400/8780 (84%)] Loss: 5.623197
+Train Epoch: 1 [7600/8780 (87%)] Loss: 5.658950
+Train Epoch: 1 [7800/8780 (89%)] Loss: 5.412871
+Train Epoch: 1 [8000/8780 (91%)] Loss: 5.247803
+Train Epoch: 1 [8200/8780 (93%)] Loss: 5.034190
+Train Epoch: 1 [8400/8780 (96%)] Loss: 4.964838
+Train Epoch: 1 [8600/8780 (98%)] Loss: 4.880226
+================================================================================
+[TRAIN] Epoch 1: Logged 10 predictions (sampled from 1408 total) | Avg WER: 170.73% | Avg CER: 193.82%
+Prediction Examples for TRAIN (Epoch 1):
+Example 1:
+  Audio:       255-121534-0055.flac
+  Target:      'these suitors are a feeble folk they are paying court to the wife of a brave man whose bow not one of them was able to string and yet a beggarly tramp who came to the house strung it at once and sent an arrow through the iron'
+  Prediction:  'he see some to before it had any first to the eyes of the great man his where very was too and which great time king of the house children voice and some power to the time'
+  WER: 79.17% | CER: 59.56%
+Example 2:
+  Audio:       6358-73329-0142.flac
+  Target:      'he heard the mass and prayed but immediately disappeared'
+  Prediction:  'and my'
+  WER: 88.89% | CER: 89.29%
+Example 3:
+  Audio:       2341-163407-0025.flac
+  Target:      'i was up stairs in a second and down the lightning rod in another one and shinning through the dark for the lean to'
+  Prediction:  ''
+  WER: 100.00% | CER: 100.00%
+--
+================================================================================
+Skipping BeamSearch metrics for val at epoch 1 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 1 (next at epoch 10)
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:10<00:00,  4.04it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.90it/s]
+test:   0%|                                                                                                                                                   | 0/92 [00:00<?, ?it/s]
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 1 (next at epoch 10)
+    epoch          : 1
+    loss           : 4.9349568295478825
+    grad_norm      : 4.74710352063179
+    val_loss       : 4.872137265735202
+    val_CER_(Argmax): 0.6255868949092367
+    val_WER_(Argmax): 0.8446584909355124
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 4.947491371113321
+    test_CER_(Argmax): 0.6283392762240296
+    test_WER_(Argmax): 0.8485570164989792
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 2 [0/8780 (0%)] Loss: 4.720997
+Logged spectrograms: original shape torch.Size([32, 128, 1287]), augmented shape torch.Size([32, 128, 1287])
+Train Epoch: 2 [200/8780 (2%)] Loss: 4.405083
+Train Epoch: 2 [400/8780 (5%)] Loss: 4.503509
+Train Epoch: 2 [600/8780 (7%)] Loss: 4.237656
+Train Epoch: 2 [800/8780 (9%)] Loss: 4.203887
+Train Epoch: 2 [1000/8780 (11%)] Loss: 4.143110
+Train Epoch: 2 [1200/8780 (14%)] Loss: 3.963916
+Train Epoch: 2 [1400/8780 (16%)] Loss: 3.862852
+Train Epoch: 2 [1600/8780 (18%)] Loss: 3.563340
+Train Epoch: 2 [1800/8780 (21%)] Loss: 3.529637
+Train Epoch: 2 [2000/8780 (23%)] Loss: 3.405534
+Train Epoch: 2 [2200/8780 (25%)] Loss: 3.411658
+Train Epoch: 2 [2400/8780 (27%)] Loss: 3.336306
+Train Epoch: 2 [2600/8780 (30%)] Loss: 3.391397
+Train Epoch: 2 [2800/8780 (32%)] Loss: 2.969907
+Train Epoch: 2 [3000/8780 (34%)] Loss: 2.846646
+Train Epoch: 2 [3200/8780 (36%)] Loss: 3.027707
+Train Epoch: 2 [3400/8780 (39%)] Loss: 2.760166
+Train Epoch: 2 [3600/8780 (41%)] Loss: 2.875591
+Train Epoch: 2 [3800/8780 (43%)] Loss: 2.873618
+Train Epoch: 2 [4000/8780 (46%)] Loss: 2.818260
+Train Epoch: 2 [4200/8780 (48%)] Loss: 2.500700
+Train Epoch: 2 [4400/8780 (50%)] Loss: 2.551699
+Train Epoch: 2 [4600/8780 (52%)] Loss: 2.368770
+Train Epoch: 2 [4800/8780 (55%)] Loss: 2.280945
+Train Epoch: 2 [5000/8780 (57%)] Loss: 2.522439
+Train Epoch: 2 [5200/8780 (59%)] Loss: 2.338657
+Train Epoch: 2 [5400/8780 (62%)] Loss: 2.252849
+Train Epoch: 2 [5600/8780 (64%)] Loss: 2.075319
+Train Epoch: 2 [5800/8780 (66%)] Loss: 2.021639
+Train Epoch: 2 [6000/8780 (68%)] Loss: 1.775839
+Train Epoch: 2 [6200/8780 (71%)] Loss: 2.120858
+Train Epoch: 2 [6400/8780 (73%)] Loss: 1.846771
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.41it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:10<00:00,  4.04it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.14it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.06it/s]
+train:  38%|███████████████████████████████████████████████████▏                                                                                 | 3378/8780 [13:54<22:19,  4.03it/s]
+Train Epoch: 2 [6800/8780 (77%)] Loss: 2.044083
+Train Epoch: 2 [7000/8780 (80%)] Loss: 2.004208
+Train Epoch: 2 [7200/8780 (82%)] Loss: 1.918903
+Train Epoch: 2 [7400/8780 (84%)] Loss: 1.918791
+Train Epoch: 2 [7600/8780 (87%)] Loss: 1.850574
+Train Epoch: 2 [7800/8780 (89%)] Loss: 1.701931
+Train Epoch: 2 [8000/8780 (91%)] Loss: 1.940749
+Train Epoch: 2 [8200/8780 (93%)] Loss: 1.675069
+Train Epoch: 2 [8400/8780 (96%)] Loss: 1.777062
+Train Epoch: 2 [8600/8780 (98%)] Loss: 1.710549
+Skipping BeamSearch metrics for val at epoch 2 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 2 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 2 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 2 (next at epoch 10)
+    epoch          : 2
+    loss           : 1.7676674860715866
+    grad_norm      : 4.375706763267517
+    val_loss       : 2.120829293462965
+    val_CER_(Argmax): 0.29080337715360943
+    val_WER_(Argmax): 0.47009103819986797
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 2.2584835809210073
+    test_CER_(Argmax): 0.30262606532989783
+    test_WER_(Argmax): 0.48930115238192856
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 3 [0/8780 (0%)] Loss: 1.749877
+Logged spectrograms: original shape torch.Size([32, 128, 1285]), augmented shape torch.Size([32, 128, 1285])
+Train Epoch: 3 [200/8780 (2%)] Loss: 1.916101
+Train Epoch: 3 [400/8780 (5%)] Loss: 1.623450
+Train Epoch: 3 [600/8780 (7%)] Loss: 1.586012
+Train Epoch: 3 [800/8780 (9%)] Loss: 1.884190
+Train Epoch: 3 [1000/8780 (11%)] Loss: 1.734117
+Train Epoch: 3 [1200/8780 (14%)] Loss: 1.715510
+Train Epoch: 3 [1400/8780 (16%)] Loss: 1.673085
+Train Epoch: 3 [1600/8780 (18%)] Loss: 1.697825
+Train Epoch: 3 [1800/8780 (21%)] Loss: 1.476503
+Train Epoch: 3 [2000/8780 (23%)] Loss: 1.567096
+Train Epoch: 3 [2200/8780 (25%)] Loss: 1.585822
+Train Epoch: 3 [2400/8780 (27%)] Loss: 1.573465
+Train Epoch: 3 [2600/8780 (30%)] Loss: 1.526856
+Train Epoch: 3 [2800/8780 (32%)] Loss: 1.517584
+Train Epoch: 3 [3000/8780 (34%)] Loss: 1.670358
+Train Epoch: 3 [3200/8780 (36%)] Loss: 1.675980
+Train Epoch: 3 [3400/8780 (39%)] Loss: 1.337137
+Train Epoch: 3 [3600/8780 (41%)] Loss: 1.325454
+Train Epoch: 3 [3800/8780 (43%)] Loss: 1.453785
+Train Epoch: 3 [4000/8780 (46%)] Loss: 1.498927
+Train Epoch: 3 [4200/8780 (48%)] Loss: 1.380456
+Train Epoch: 3 [4400/8780 (50%)] Loss: 1.415845
+Train Epoch: 3 [4600/8780 (52%)] Loss: 1.531204
+Train Epoch: 3 [4800/8780 (55%)] Loss: 1.385677
+Train Epoch: 3 [5000/8780 (57%)] Loss: 1.264478
+Train Epoch: 3 [5200/8780 (59%)] Loss: 1.503893
+Train Epoch: 3 [5400/8780 (62%)] Loss: 1.392801
+Train Epoch: 3 [5600/8780 (64%)] Loss: 1.268158
+Train Epoch: 3 [5800/8780 (66%)] Loss: 1.418691
+Train Epoch: 3 [6000/8780 (68%)] Loss: 1.240212
+Train Epoch: 3 [6200/8780 (71%)] Loss: 1.112178
+Train Epoch: 3 [6400/8780 (73%)] Loss: 1.452132
+Train Epoch: 3 [6600/8780 (75%)] Loss: 1.377631
+Train Epoch: 3 [6800/8780 (77%)] Loss: 1.204502
+Train Epoch: 3 [7000/8780 (80%)] Loss: 1.352883
+Train Epoch: 3 [7200/8780 (82%)] Loss: 1.341882
+Train Epoch: 3 [7400/8780 (84%)] Loss: 1.345728
+Train Epoch: 3 [7600/8780 (87%)] Loss: 1.217664
+Train Epoch: 3 [7800/8780 (89%)] Loss: 1.250734
+Train Epoch: 3 [8000/8780 (91%)] Loss: 1.176070
+Train Epoch: 3 [8200/8780 (93%)] Loss: 1.312428
+Train Epoch: 3 [8400/8780 (96%)] Loss: 1.135926
+Train Epoch: 3 [8600/8780 (98%)] Loss: 1.368319
+Skipping BeamSearch metrics for val at epoch 3 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 3 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 3 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 3 (next at epoch 10)
+    epoch          : 3
+    loss           : 1.2367742788791656
+    grad_norm      : 4.021180412769318
+    val_loss       : 1.626549157831404
+    val_CER_(Argmax): 0.22112601375479557
+    val_WER_(Argmax): 0.3799527912426656
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.7733812176662942
+    test_CER_(Argmax): 0.23781073496305172
+    test_WER_(Argmax): 0.4046856749732244
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 4 [0/8780 (0%)] Loss: 1.175206
+Logged spectrograms: original shape torch.Size([32, 128, 1316]), augmented shape torch.Size([32, 128, 1316])
+Train Epoch: 4 [200/8780 (2%)] Loss: 1.268235
+Train Epoch: 4 [400/8780 (5%)] Loss: 1.157032
+Train Epoch: 4 [600/8780 (7%)] Loss: 1.112498
+Train Epoch: 4 [800/8780 (9%)] Loss: 1.166472
+Train Epoch: 4 [1000/8780 (11%)] Loss: 1.221005
+Train Epoch: 4 [1200/8780 (14%)] Loss: 1.127637
+Train Epoch: 4 [1400/8780 (16%)] Loss: 1.066428
+Train Epoch: 4 [1600/8780 (18%)] Loss: 1.330842
+Train Epoch: 4 [1800/8780 (21%)] Loss: 1.158970
+Train Epoch: 4 [2000/8780 (23%)] Loss: 1.293271
+Train Epoch: 4 [2200/8780 (25%)] Loss: 1.245880
+Train Epoch: 4 [2400/8780 (27%)] Loss: 1.232017
+Train Epoch: 4 [2600/8780 (30%)] Loss: 1.249869
+Train Epoch: 4 [2800/8780 (32%)] Loss: 1.014953
+Train Epoch: 4 [3000/8780 (34%)] Loss: 1.186590
+Train Epoch: 4 [3200/8780 (36%)] Loss: 1.244667
+Train Epoch: 4 [3400/8780 (39%)] Loss: 1.154702
+Train Epoch: 4 [3600/8780 (41%)] Loss: 0.970728
+Train Epoch: 4 [3800/8780 (43%)] Loss: 1.030488
+Train Epoch: 4 [4000/8780 (46%)] Loss: 1.063622
+Train Epoch: 4 [4200/8780 (48%)] Loss: 1.081859
+Train Epoch: 4 [4400/8780 (50%)] Loss: 0.988033
+Train Epoch: 4 [4600/8780 (52%)] Loss: 1.036331
+Train Epoch: 4 [4800/8780 (55%)] Loss: 0.846899
+Train Epoch: 4 [5000/8780 (57%)] Loss: 0.946591
+Train Epoch: 4 [5200/8780 (59%)] Loss: 0.945175
+Train Epoch: 4 [5400/8780 (62%)] Loss: 1.099978
+Train Epoch: 4 [5600/8780 (64%)] Loss: 0.993935
+Train Epoch: 4 [5800/8780 (66%)] Loss: 1.212505
+Train Epoch: 4 [6000/8780 (68%)] Loss: 1.242949
+Train Epoch: 4 [6200/8780 (71%)] Loss: 1.055918
+Train Epoch: 4 [6400/8780 (73%)] Loss: 0.910523
+Train Epoch: 4 [6600/8780 (75%)] Loss: 0.935905
+Train Epoch: 4 [6800/8780 (77%)] Loss: 1.098650
+Train Epoch: 4 [7000/8780 (80%)] Loss: 0.847027
+Train Epoch: 4 [7200/8780 (82%)] Loss: 0.983369
+Train Epoch: 4 [7400/8780 (84%)] Loss: 1.125330
+Train Epoch: 4 [7600/8780 (87%)] Loss: 1.044828
+Train Epoch: 4 [7800/8780 (89%)] Loss: 1.062227
+Train Epoch: 4 [8000/8780 (91%)] Loss: 0.975245
+Train Epoch: 4 [8200/8780 (93%)] Loss: 1.044122
+Train Epoch: 4 [8400/8780 (96%)] Loss: 1.082222
+Train Epoch: 4 [8600/8780 (98%)] Loss: 1.048242
+Skipping BeamSearch metrics for val at epoch 4 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 4 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 4 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 4 (next at epoch 10)
+    epoch          : 4
+    loss           : 1.0035986936092376
+    grad_norm      : 3.889847007393837
+    val_loss       : 1.3779639681180318
+    val_CER_(Argmax): 0.1850929469224841
+    val_WER_(Argmax): 0.3311646850009104
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.508918689644855
+    test_CER_(Argmax): 0.19663754261568633
+    test_WER_(Argmax): 0.3498310238692519
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 5 [0/8780 (0%)] Loss: 0.975917
+Logged spectrograms: original shape torch.Size([32, 128, 1307]), augmented shape torch.Size([32, 128, 1307])
+Train Epoch: 5 [200/8780 (2%)] Loss: 0.950279
+Train Epoch: 5 [400/8780 (5%)] Loss: 0.995354
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:11<00:00,  4.04it/s]
+Train Epoch: 5 [800/8780 (9%)] Loss: 0.987735
+Train Epoch: 5 [1000/8780 (11%)] Loss: 0.917480
+Train Epoch: 5 [1200/8780 (14%)] Loss: 0.848440
+Train Epoch: 5 [1400/8780 (16%)] Loss: 0.797399
+Train Epoch: 5 [1600/8780 (18%)] Loss: 0.848592
+Train Epoch: 5 [1800/8780 (21%)] Loss: 0.885815
+Train Epoch: 5 [2000/8780 (23%)] Loss: 0.890520
+Train Epoch: 5 [2200/8780 (25%)] Loss: 0.899797
+Train Epoch: 5 [2400/8780 (27%)] Loss: 0.869811
+Train Epoch: 5 [2600/8780 (30%)] Loss: 1.103287
+Train Epoch: 5 [2800/8780 (32%)] Loss: 0.780847
+Train Epoch: 5 [3000/8780 (34%)] Loss: 0.785600
+Train Epoch: 5 [3200/8780 (36%)] Loss: 0.962615
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.94it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.08it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:11<00:00,  4.04it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:16<00:00,  5.51it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.84it/s]
+train:  58%|████████████████████████████████████████████████████████████████████████████▌                                                        | 5054/8780 [20:48<15:11,  4.09it/s]
+Train Epoch: 5 [3400/8780 (39%)] Loss: 0.917129
+Train Epoch: 5 [3600/8780 (41%)] Loss: 0.777449
+Train Epoch: 5 [3800/8780 (43%)] Loss: 0.999582
+Train Epoch: 5 [4000/8780 (46%)] Loss: 0.822546
+Train Epoch: 5 [4200/8780 (48%)] Loss: 0.875224
+Train Epoch: 5 [4400/8780 (50%)] Loss: 0.758510
+Train Epoch: 5 [4600/8780 (52%)] Loss: 0.897697
+Train Epoch: 5 [4800/8780 (55%)] Loss: 0.763992
+Train Epoch: 5 [5000/8780 (57%)] Loss: 0.767765
+Train Epoch: 5 [5200/8780 (59%)] Loss: 0.950601
+Train Epoch: 5 [5400/8780 (62%)] Loss: 0.862418
+Train Epoch: 5 [5600/8780 (64%)] Loss: 0.883985
+Train Epoch: 5 [5800/8780 (66%)] Loss: 0.910388
+Train Epoch: 5 [6000/8780 (68%)] Loss: 0.760846
+Train Epoch: 5 [6200/8780 (71%)] Loss: 0.813917
+Train Epoch: 5 [6400/8780 (73%)] Loss: 1.041202
+Train Epoch: 5 [6600/8780 (75%)] Loss: 1.086190
+Train Epoch: 5 [6800/8780 (77%)] Loss: 0.852697
+Train Epoch: 5 [7000/8780 (80%)] Loss: 0.862704
+Train Epoch: 5 [7200/8780 (82%)] Loss: 0.826606
+Train Epoch: 5 [7400/8780 (84%)] Loss: 0.991285
+Train Epoch: 5 [7600/8780 (87%)] Loss: 0.893985
+Train Epoch: 5 [7800/8780 (89%)] Loss: 0.736620
+Train Epoch: 5 [8000/8780 (91%)] Loss: 0.895868
+Train Epoch: 5 [8200/8780 (93%)] Loss: 0.742018
+Train Epoch: 5 [8400/8780 (96%)] Loss: 1.015422
+Train Epoch: 5 [8600/8780 (98%)] Loss: 0.844447
+Skipping BeamSearch metrics for val at epoch 5 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 5 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 5 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 5 (next at epoch 10)
+    epoch          : 5
+    loss           : 0.8844738584756852
+    grad_norm      : 3.7071560472249985
+    val_loss       : 1.2473727696471744
+    val_CER_(Argmax): 0.16472139113855122
+    val_WER_(Argmax): 0.3058632830933486
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.3726878807596539
+    test_CER_(Argmax): 0.17667242926047147
+    test_WER_(Argmax): 0.3284560999018094
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 6 [0/8780 (0%)] Loss: 0.831503
+Logged spectrograms: original shape torch.Size([32, 128, 1319]), augmented shape torch.Size([32, 128, 1319])
+Train Epoch: 6 [200/8780 (2%)] Loss: 0.853256
+Train Epoch: 6 [400/8780 (5%)] Loss: 0.909489
+Train Epoch: 6 [600/8780 (7%)] Loss: 0.987627
+Train Epoch: 6 [800/8780 (9%)] Loss: 0.798058
+Train Epoch: 6 [1000/8780 (11%)] Loss: 0.738990
+Train Epoch: 6 [1200/8780 (14%)] Loss: 0.864547
+Train Epoch: 6 [1400/8780 (16%)] Loss: 0.726453
+Train Epoch: 6 [1600/8780 (18%)] Loss: 0.712946
+Train Epoch: 6 [1800/8780 (21%)] Loss: 0.848670
+Train Epoch: 6 [2000/8780 (23%)] Loss: 0.794940
+Train Epoch: 6 [2200/8780 (25%)] Loss: 0.861422
+Train Epoch: 6 [2400/8780 (27%)] Loss: 0.772408
+Train Epoch: 6 [2600/8780 (30%)] Loss: 0.821331
+Train Epoch: 6 [2800/8780 (32%)] Loss: 0.819755
+Train Epoch: 6 [3000/8780 (34%)] Loss: 0.633943
+Train Epoch: 6 [3200/8780 (36%)] Loss: 0.714216
+Train Epoch: 6 [3400/8780 (39%)] Loss: 0.794667
+Train Epoch: 6 [3600/8780 (41%)] Loss: 0.855672
+Train Epoch: 6 [3800/8780 (43%)] Loss: 0.667278
+Train Epoch: 6 [4000/8780 (46%)] Loss: 0.926442
+Train Epoch: 6 [4200/8780 (48%)] Loss: 0.796881
+Train Epoch: 6 [4400/8780 (50%)] Loss: 0.862535
+Train Epoch: 6 [4600/8780 (52%)] Loss: 0.600718
+Train Epoch: 6 [4800/8780 (55%)] Loss: 0.751448
+Train Epoch: 6 [5000/8780 (57%)] Loss: 0.833541
+Train Epoch: 6 [5200/8780 (59%)] Loss: 1.023023
+Train Epoch: 6 [5400/8780 (62%)] Loss: 0.767354
+Train Epoch: 6 [5600/8780 (64%)] Loss: 0.757823
+Train Epoch: 6 [5800/8780 (66%)] Loss: 0.883744
+Train Epoch: 6 [6000/8780 (68%)] Loss: 0.726714
+Train Epoch: 6 [6200/8780 (71%)] Loss: 0.841219
+Train Epoch: 6 [6400/8780 (73%)] Loss: 0.820340
+Train Epoch: 6 [6600/8780 (75%)] Loss: 0.986763
+Train Epoch: 6 [6800/8780 (77%)] Loss: 0.668866
+Train Epoch: 6 [7000/8780 (80%)] Loss: 0.692826
+Train Epoch: 6 [7200/8780 (82%)] Loss: 0.662160
+Train Epoch: 6 [7400/8780 (84%)] Loss: 0.763227
+Train Epoch: 6 [7600/8780 (87%)] Loss: 0.672155
+Train Epoch: 6 [7800/8780 (89%)] Loss: 0.720382
+Train Epoch: 6 [8000/8780 (91%)] Loss: 0.852835
+Train Epoch: 6 [8200/8780 (93%)] Loss: 0.810754
+Train Epoch: 6 [8400/8780 (96%)] Loss: 0.819118
+Train Epoch: 6 [8600/8780 (98%)] Loss: 0.728208
+Skipping BeamSearch metrics for val at epoch 6 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 6 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 6 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 6 (next at epoch 10)
+    epoch          : 6
+    loss           : 0.758726193010807
+    grad_norm      : 3.263454592823982
+    val_loss       : 1.2203149808777702
+    val_CER_(Argmax): 0.15905568338806397
+    val_WER_(Argmax): 0.2945833338016182
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.3479987428240154
+    test_CER_(Argmax): 0.17222826501453303
+    test_WER_(Argmax): 0.3206470327533894
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 7 [0/8780 (0%)] Loss: 0.689940
+Logged spectrograms: original shape torch.Size([32, 128, 1295]), augmented shape torch.Size([32, 128, 1295])
+Train Epoch: 7 [200/8780 (2%)] Loss: 0.743234
+Train Epoch: 7 [400/8780 (5%)] Loss: 0.710328
+Train Epoch: 7 [600/8780 (7%)] Loss: 0.725833
+Train Epoch: 7 [800/8780 (9%)] Loss: 0.645492
+Train Epoch: 7 [1000/8780 (11%)] Loss: 0.729335
+Train Epoch: 7 [1200/8780 (14%)] Loss: 0.629531
+Train Epoch: 7 [1400/8780 (16%)] Loss: 0.644583
+Train Epoch: 7 [1600/8780 (18%)] Loss: 0.870333
+Train Epoch: 7 [1800/8780 (21%)] Loss: 0.737200
+Train Epoch: 7 [2000/8780 (23%)] Loss: 0.879667
+Train Epoch: 7 [2200/8780 (25%)] Loss: 0.823512
+Train Epoch: 7 [2400/8780 (27%)] Loss: 0.599768
+Train Epoch: 7 [2600/8780 (30%)] Loss: 0.816059
+Train Epoch: 7 [2800/8780 (32%)] Loss: 0.721243
+Train Epoch: 7 [3000/8780 (34%)] Loss: 0.674971
+Train Epoch: 7 [3200/8780 (36%)] Loss: 0.602870
+Train Epoch: 7 [3400/8780 (39%)] Loss: 0.703136
+Train Epoch: 7 [3600/8780 (41%)] Loss: 0.845007
+Train Epoch: 7 [3800/8780 (43%)] Loss: 0.758296
+Train Epoch: 7 [4000/8780 (46%)] Loss: 0.727091
+Train Epoch: 7 [4200/8780 (48%)] Loss: 0.720596
+Train Epoch: 7 [4400/8780 (50%)] Loss: 0.732763
+Train Epoch: 7 [4600/8780 (52%)] Loss: 0.677789
+Train Epoch: 7 [4800/8780 (55%)] Loss: 0.753292
+Train Epoch: 7 [5000/8780 (57%)] Loss: 0.849938
+Train Epoch: 7 [5200/8780 (59%)] Loss: 0.657169
+Train Epoch: 7 [5400/8780 (62%)] Loss: 0.768849
+Train Epoch: 7 [5600/8780 (64%)] Loss: 0.694872
+Train Epoch: 7 [5800/8780 (66%)] Loss: 0.736443
+Train Epoch: 7 [6000/8780 (68%)] Loss: 0.671173
+Train Epoch: 7 [6200/8780 (71%)] Loss: 0.690626
+Train Epoch: 7 [6400/8780 (73%)] Loss: 0.764959
+Train Epoch: 7 [6600/8780 (75%)] Loss: 0.708583
+Train Epoch: 7 [6800/8780 (77%)] Loss: 0.750305
+Train Epoch: 7 [7000/8780 (80%)] Loss: 0.682036
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:09<00:00,  4.05it/s]
+Train Epoch: 7 [7400/8780 (84%)] Loss: 0.721479
+Train Epoch: 7 [7600/8780 (87%)] Loss: 0.540898
+Train Epoch: 7 [7800/8780 (89%)] Loss: 0.702825
+Train Epoch: 7 [8000/8780 (91%)] Loss: 0.671383
+Train Epoch: 7 [8200/8780 (93%)] Loss: 0.577983
+Train Epoch: 7 [8400/8780 (96%)] Loss: 0.569961
+Train Epoch: 7 [8600/8780 (98%)] Loss: 0.781282
+Skipping BeamSearch metrics for val at epoch 7 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 7 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 7 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 7 (next at epoch 10)
+    epoch          : 7
+    loss           : 0.6868133355677127
+    grad_norm      : 3.2077194970846175
+    val_loss       : 1.14476691087087
+    val_CER_(Argmax): 0.14838578643523154
+    val_WER_(Argmax): 0.28017013061287005
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.2411017573398093
+    test_CER_(Argmax): 0.15691274856254028
+    test_WER_(Argmax): 0.29940402696393065
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 8 [0/8780 (0%)] Loss: 0.708688
+Logged spectrograms: original shape torch.Size([32, 128, 1287]), augmented shape torch.Size([32, 128, 1287])
+Train Epoch: 8 [200/8780 (2%)] Loss: 0.485332
+Train Epoch: 8 [400/8780 (5%)] Loss: 0.749854
+Train Epoch: 8 [600/8780 (7%)] Loss: 0.604250
+Train Epoch: 8 [800/8780 (9%)] Loss: 0.710865
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.15it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:19<00:00,  4.84it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:13<00:00,  4.04it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.25it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.01it/s]
+train:  87%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████                  | 7595/8780 [31:12<04:58,  3.97it/s]
+Train Epoch: 8 [1000/8780 (11%)] Loss: 0.543209
+Train Epoch: 8 [1200/8780 (14%)] Loss: 0.534578
+Train Epoch: 8 [1400/8780 (16%)] Loss: 0.704814
+Train Epoch: 8 [1600/8780 (18%)] Loss: 0.740953
+Train Epoch: 8 [1800/8780 (21%)] Loss: 0.799996
+Train Epoch: 8 [2000/8780 (23%)] Loss: 0.715681
+Train Epoch: 8 [2200/8780 (25%)] Loss: 0.676348
+Train Epoch: 8 [2400/8780 (27%)] Loss: 0.647954
+Train Epoch: 8 [2600/8780 (30%)] Loss: 0.542317
+Train Epoch: 8 [2800/8780 (32%)] Loss: 0.587777
+Train Epoch: 8 [3000/8780 (34%)] Loss: 0.705621
+Train Epoch: 8 [3200/8780 (36%)] Loss: 0.612655
+Train Epoch: 8 [3400/8780 (39%)] Loss: 0.697645
+Train Epoch: 8 [3600/8780 (41%)] Loss: 0.759835
+Train Epoch: 8 [3800/8780 (43%)] Loss: 0.608432
+Train Epoch: 8 [4000/8780 (46%)] Loss: 0.619811
+Train Epoch: 8 [4200/8780 (48%)] Loss: 0.656520
+Train Epoch: 8 [4400/8780 (50%)] Loss: 0.479472
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:05<00:00,  4.05it/s]
+Train Epoch: 8 [4800/8780 (55%)] Loss: 0.600425
+Train Epoch: 8 [5000/8780 (57%)] Loss: 0.631205
+Train Epoch: 8 [5200/8780 (59%)] Loss: 0.600830
+Train Epoch: 8 [5400/8780 (62%)] Loss: 0.623788
+Train Epoch: 8 [5600/8780 (64%)] Loss: 0.674327
+Train Epoch: 8 [5800/8780 (66%)] Loss: 0.576258
+Train Epoch: 8 [6000/8780 (68%)] Loss: 0.672975
+Train Epoch: 8 [6200/8780 (71%)] Loss: 0.580065
+Train Epoch: 8 [6400/8780 (73%)] Loss: 0.583187
+Train Epoch: 8 [6600/8780 (75%)] Loss: 0.758684
+Train Epoch: 8 [6800/8780 (77%)] Loss: 0.592656
+Train Epoch: 8 [7000/8780 (80%)] Loss: 0.667819
+Train Epoch: 8 [7200/8780 (82%)] Loss: 0.813179
+Train Epoch: 8 [7400/8780 (84%)] Loss: 0.618569
+Train Epoch: 8 [7600/8780 (87%)] Loss: 0.575227
+Train Epoch: 8 [7800/8780 (89%)] Loss: 0.663069
+Train Epoch: 8 [8000/8780 (91%)] Loss: 0.653633
+Train Epoch: 8 [8200/8780 (93%)] Loss: 0.564836
+Train Epoch: 8 [8400/8780 (96%)] Loss: 0.629473
+Train Epoch: 8 [8600/8780 (98%)] Loss: 0.657458
+Skipping BeamSearch metrics for val at epoch 8 (next at epoch 10)
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.25it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.37it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:10<00:00,  4.05it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.97it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.39it/s]
+train:  18%|████████████████████████▏                                                                                                            | 1600/8780 [06:34<29:14,  4.09it/s]
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 8 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 8 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 8 (next at epoch 10)
+    epoch          : 8
+    loss           : 0.6308704647421837
+    grad_norm      : 3.158288733959198
+    val_loss       : 1.0926868511570824
+    val_CER_(Argmax): 0.14130288226040166
+    val_WER_(Argmax): 0.26777927583635014
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.2026280410911725
+    test_CER_(Argmax): 0.15307816627888796
+    test_WER_(Argmax): 0.2907088336845964
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 9 [0/8780 (0%)] Loss: 0.644217
+Logged spectrograms: original shape torch.Size([32, 128, 1290]), augmented shape torch.Size([32, 128, 1290])
+Train Epoch: 9 [200/8780 (2%)] Loss: 0.468937
+Train Epoch: 9 [400/8780 (5%)] Loss: 0.636259
+Train Epoch: 9 [600/8780 (7%)] Loss: 0.680369
+Train Epoch: 9 [800/8780 (9%)] Loss: 0.505474
+Train Epoch: 9 [1000/8780 (11%)] Loss: 0.615620
+Train Epoch: 9 [1200/8780 (14%)] Loss: 0.649127
+Train Epoch: 9 [1400/8780 (16%)] Loss: 0.624435
+Train Epoch: 9 [1600/8780 (18%)] Loss: 0.599256
+Train Epoch: 9 [1800/8780 (21%)] Loss: 0.667123
+Train Epoch: 9 [2000/8780 (23%)] Loss: 0.583127
+Train Epoch: 9 [2200/8780 (25%)] Loss: 0.672228
+Train Epoch: 9 [2400/8780 (27%)] Loss: 0.482319
+Train Epoch: 9 [2600/8780 (30%)] Loss: 0.497976
+Train Epoch: 9 [2800/8780 (32%)] Loss: 0.701474
+Train Epoch: 9 [3000/8780 (34%)] Loss: 0.555652
+Train Epoch: 9 [3200/8780 (36%)] Loss: 0.581037
+Train Epoch: 9 [3400/8780 (39%)] Loss: 0.668061
+Train Epoch: 9 [3600/8780 (41%)] Loss: 0.513411
+Train Epoch: 9 [3800/8780 (43%)] Loss: 0.628906
+Train Epoch: 9 [4000/8780 (46%)] Loss: 0.635347
+Train Epoch: 9 [4200/8780 (48%)] Loss: 0.555146
+Train Epoch: 9 [4400/8780 (50%)] Loss: 0.729698
+Train Epoch: 9 [4600/8780 (52%)] Loss: 0.524043
+Train Epoch: 9 [4800/8780 (55%)] Loss: 0.521008
+Train Epoch: 9 [5000/8780 (57%)] Loss: 0.527125
+Train Epoch: 9 [5200/8780 (59%)] Loss: 0.573934
+Train Epoch: 9 [5400/8780 (62%)] Loss: 0.585685
+Train Epoch: 9 [5600/8780 (64%)] Loss: 0.618337
+Train Epoch: 9 [5800/8780 (66%)] Loss: 0.585422
+
+train:  81%|███████████████████████████████████████████████████████████████████████████████████████████████████████████▍                         | 7089/8780 [29:12<07:04,  3.99it/s]
+Train Epoch: 9 [6200/8780 (71%)] Loss: 0.536257
+Train Epoch: 9 [6400/8780 (73%)] Loss: 0.569573
+Train Epoch: 9 [6600/8780 (75%)] Loss: 0.817159
+Train Epoch: 9 [6800/8780 (77%)] Loss: 0.614653
+Train Epoch: 9 [7000/8780 (80%)] Loss: 0.556105
+Train Epoch: 9 [7200/8780 (82%)] Loss: 0.504221
+Train Epoch: 9 [7400/8780 (84%)] Loss: 0.712422
+Train Epoch: 9 [7600/8780 (87%)] Loss: 0.685344
+Train Epoch: 9 [7800/8780 (89%)] Loss: 0.604157
+Train Epoch: 9 [8000/8780 (91%)] Loss: 0.676498
+Train Epoch: 9 [8200/8780 (93%)] Loss: 0.519778
+Train Epoch: 9 [8400/8780 (96%)] Loss: 0.516765
+Train Epoch: 9 [8600/8780 (98%)] Loss: 0.557483
+Skipping BeamSearch metrics for val at epoch 9 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 9 (next at epoch 10)
+Skipping BeamSearch metrics for test at epoch 9 (next at epoch 10)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 9 (next at epoch 10)
+    epoch          : 9
+    loss           : 0.5698972183465958
+    grad_norm      : 2.70151307284832
+    val_loss       : 1.0244681629869672
+    val_CER_(Argmax): 0.12987837157298476
+    val_WER_(Argmax): 0.2489064158427501
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.114747559894686
+    test_CER_(Argmax): 0.13805852369779026
+    test_WER_(Argmax): 0.2665446838802777
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 10 [0/8780 (0%)] Loss: 0.582046
+Logged spectrograms: original shape torch.Size([32, 128, 1287]), augmented shape torch.Size([32, 128, 1287])
+Train Epoch: 10 [200/8780 (2%)] Loss: 0.535266
+Train Epoch: 10 [400/8780 (5%)] Loss: 0.511124
+Train Epoch: 10 [600/8780 (7%)] Loss: 0.526377
+Train Epoch: 10 [800/8780 (9%)] Loss: 0.526423
+Train Epoch: 10 [1000/8780 (11%)] Loss: 0.433486
+Train Epoch: 10 [1200/8780 (14%)] Loss: 0.446037
+Train Epoch: 10 [1400/8780 (16%)] Loss: 0.535940
+Train Epoch: 10 [1600/8780 (18%)] Loss: 0.526071
+Train Epoch: 10 [1800/8780 (21%)] Loss: 0.797302
+Train Epoch: 10 [2000/8780 (23%)] Loss: 0.640896
+Train Epoch: 10 [2200/8780 (25%)] Loss: 0.470675
+Train Epoch: 10 [2400/8780 (27%)] Loss: 0.617507
+Train Epoch: 10 [2600/8780 (30%)] Loss: 0.520263
+Train Epoch: 10 [2800/8780 (32%)] Loss: 0.600363
+Train Epoch: 10 [3000/8780 (34%)] Loss: 0.546503
+Train Epoch: 10 [3200/8780 (36%)] Loss: 0.508246
+Train Epoch: 10 [3400/8780 (39%)] Loss: 0.495579
+Train Epoch: 10 [3600/8780 (41%)] Loss: 0.594714
+Train Epoch: 10 [3800/8780 (43%)] Loss: 0.668057
+Train Epoch: 10 [4000/8780 (46%)] Loss: 0.475190
+Train Epoch: 10 [4200/8780 (48%)] Loss: 0.570040
+Train Epoch: 10 [4400/8780 (50%)] Loss: 0.478334
+Train Epoch: 10 [4600/8780 (52%)] Loss: 0.521194
+Train Epoch: 10 [4800/8780 (55%)] Loss: 0.567747
+Train Epoch: 10 [5000/8780 (57%)] Loss: 0.639151
+Train Epoch: 10 [5200/8780 (59%)] Loss: 0.481316
+Train Epoch: 10 [5400/8780 (62%)] Loss: 0.576509
+Train Epoch: 10 [5600/8780 (64%)] Loss: 0.491335
+Train Epoch: 10 [5800/8780 (66%)] Loss: 0.562791
+Train Epoch: 10 [6000/8780 (68%)] Loss: 0.556074
+Train Epoch: 10 [6200/8780 (71%)] Loss: 0.512603
+Train Epoch: 10 [6400/8780 (73%)] Loss: 0.501170
+Train Epoch: 10 [6600/8780 (75%)] Loss: 0.551816
+Train Epoch: 10 [6800/8780 (77%)] Loss: 0.552495
+Train Epoch: 10 [7000/8780 (80%)] Loss: 0.695154
+Train Epoch: 10 [7200/8780 (82%)] Loss: 0.630173
+Train Epoch: 10 [7400/8780 (84%)] Loss: 0.549059
+Train Epoch: 10 [7600/8780 (87%)] Loss: 0.428770
+Train Epoch: 10 [7800/8780 (89%)] Loss: 0.581203
+Train Epoch: 10 [8000/8780 (91%)] Loss: 0.406486
+Train Epoch: 10 [8200/8780 (93%)] Loss: 0.492353
+Train Epoch: 10 [8400/8780 (96%)] Loss: 0.441124
+Train Epoch: 10 [8600/8780 (98%)] Loss: 0.513229
+================================================================================
+[TRAIN] Epoch 10: Logged 10 predictions (sampled from 1408 total) | Avg WER: 16.28% | Avg CER: 7.74%
+Prediction Examples for TRAIN (Epoch 10):
+Example 1:
+  Audio:       1639-132848-0050.flac
+  Target:      'yes that is the thief answered manawyddan'
+  Prediction:  'yes that is the thief answered manawydan'
+  WER: 14.29% | CER: 2.44%
+Example 2:
+  Audio:       5401-39515-0008.flac
+  Target:      'these triassic rocks which are chiefly sandstones hold no marine fossils and hence were not laid in open arms of the sea but their layers are often ripple marked and contain many tracks of reptiles imprints of raindrops and some fossil wood'
+  Prediction:  'these triassic rocks which are chiefly sand stoness hold no marine fooss and hans are not laid in open arms of the sea but their layers are often in ripple marked and contain many tracks of reptileles impference of rain drops and some foossul wood'
+  WER: 26.19% | CER: 9.58%
+Example 3:
+  Audio:       3288-7157-0035.flac
+  Target:      'and he told me he was working hard to make enough money to bring his wife and children out from germany he spoke so feelingly about them that it touched my heart i wanted to buy something from him to help him in such a worthy object'
+  Prediction:  'and he told me he was working hard to make enough money to bring his wife and childrening out from germany he spoke so feeling about them that it touched my heart i wanted by some from him to help him in such a worth the object'
+  WER: 14.89% | CER: 7.76%
+--
+================================================================================
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:10<00:00,  4.04it/s]
+================================================================================
+[VAL] Epoch 10: Logged 10 predictions (sampled from 2864 total) | Avg WER: 28.07% | Avg CER: 12.69%
+Prediction Examples for VAL (Epoch 10):
+Example 1:
+  Audio:       1255-138279-0001.flac
+  Target:      'still to a close observer they are just as perceptible the difference is that their media of manifestation are less trite and familiar than such well known ones as the bursting of the buds or the fall of the leaf'
+  Prediction:  'still to a close observer they are just as perceptible the difference is that their me of manifestation are less tri and familiar than such well known ones as the bursting of the bus or the fall of the belief'
+  WER: 10.00% | CER: 4.72%
+Example 2:
+  Audio:       4323-55228-0029.flac
+  Target:      'you see i wasnt in love with mister arkwright'
+  Prediction:  'you see i was in love with mister aright'
+  WER: 22.22% | CER: 11.11%
+Example 3:
+  Audio:       6267-65525-0024.flac
+  Target:      'the man i had been talking with was paul moore the great novelist'
+  Prediction:  'the manner had been talking we was all more the great of'
+  WER: 46.15% | CER: 24.62%
+--
+================================================================================
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Logging predictions for test at epoch 10
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:15<00:00,  5.71it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.88it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:58<00:00,  3.96it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [03:19<00:00,  2.22s/it]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [03:26<00:00,  2.25s/it]
+train:  11%|███████████████▏                                                                                                                     | 1000/8780 [04:23<32:05,  4.04it/s]
+================================================================================
+[TEST] Epoch 10: Logged 10 predictions (sampled from 2939 total) | Avg WER: 30.79% | Avg CER: 19.31%
+Prediction Examples for TEST (Epoch 10):
+Example 1:
+  Audio:       7975-280076-0016.flac
+  Target:      'there i took dinner and then went to doctor l w twymans'
+  Prediction:  'there i took dinner and inlets a doctor ill de w twins'
+  WER: 50.00% | CER: 30.91%
+Example 2:
+  Audio:       2414-128292-0011.flac
+  Target:      'and why callest thou thyself my shadow'
+  Prediction:  'and black callest thou let thyself my shadow'
+  WER: 28.57% | CER: 23.68%
+Example 3:
+  Audio:       4350-9170-0010.flac
+  Target:      'indeed it could not be otherwise'
+  Prediction:  'indeed it could not be otherwise'
+  WER: 0.00% | CER: 0.00%
+--
+================================================================================
+    epoch          : 10
+    loss           : 0.5464756593108178
+    grad_norm      : 2.8643357071280477
+    val_loss       : 1.018005918794208
+    val_CER_(Argmax): 0.12961128197432153
+    val_WER_(Argmax): 0.24694420743554535
+    val_CER_(BeamSearch): 0.1279331420304761
+    val_WER_(BeamSearch): 0.24584615225224976
+    test_loss      : 1.1053626893655113
+    test_CER_(Argmax): 0.13461633091065953
+    test_WER_(Argmax): 0.2582933499885954
+    test_CER_(BeamSearch): 0.13333354993225113
+    test_WER_(BeamSearch): 0.25655242194403066
+Saving current best: model_best.pth ...
+Train Epoch: 11 [0/8780 (0%)] Loss: 0.384432
+Logged spectrograms: original shape torch.Size([32, 128, 1340]), augmented shape torch.Size([32, 128, 1340])
+Train Epoch: 11 [200/8780 (2%)] Loss: 0.450791
+Train Epoch: 11 [400/8780 (5%)] Loss: 0.515229
+Train Epoch: 11 [600/8780 (7%)] Loss: 0.540034
+Train Epoch: 11 [800/8780 (9%)] Loss: 0.405842
+Train Epoch: 11 [1000/8780 (11%)] Loss: 0.554746
+Train Epoch: 11 [1200/8780 (14%)] Loss: 0.451497
+Train Epoch: 11 [1400/8780 (16%)] Loss: 0.503020
+Train Epoch: 11 [1600/8780 (18%)] Loss: 0.374494
+Train Epoch: 11 [1800/8780 (21%)] Loss: 0.542239
+Train Epoch: 11 [2000/8780 (23%)] Loss: 0.433173
+Train Epoch: 11 [2200/8780 (25%)] Loss: 0.473213
+Train Epoch: 11 [2400/8780 (27%)] Loss: 0.511973
+Train Epoch: 11 [2600/8780 (30%)] Loss: 0.464345
+
+train:  76%|█████████████████████████████████████████████████████████████████████████████████████████████████████▏                               | 6677/8780 [28:29<09:24,  3.72it/s]
+Train Epoch: 11 [3000/8780 (34%)] Loss: 0.442078
+Train Epoch: 11 [3200/8780 (36%)] Loss: 0.468915
+Train Epoch: 11 [3400/8780 (39%)] Loss: 0.650188
+Train Epoch: 11 [3600/8780 (41%)] Loss: 0.683888
+Train Epoch: 11 [3800/8780 (43%)] Loss: 0.508978
+Train Epoch: 11 [4000/8780 (46%)] Loss: 0.573400
+Train Epoch: 11 [4200/8780 (48%)] Loss: 0.549596
+Train Epoch: 11 [4400/8780 (50%)] Loss: 0.593258
+Train Epoch: 11 [4600/8780 (52%)] Loss: 0.639679
+Train Epoch: 11 [4800/8780 (55%)] Loss: 0.536038
+Train Epoch: 11 [5000/8780 (57%)] Loss: 0.476630
+Train Epoch: 11 [5200/8780 (59%)] Loss: 0.541044
+Train Epoch: 11 [5400/8780 (62%)] Loss: 0.611767
+Train Epoch: 11 [5600/8780 (64%)] Loss: 0.408903
+Train Epoch: 11 [5800/8780 (66%)] Loss: 0.344481
+Train Epoch: 11 [6000/8780 (68%)] Loss: 0.493452
+Train Epoch: 11 [6200/8780 (71%)] Loss: 0.526822
+Train Epoch: 11 [6400/8780 (73%)] Loss: 0.574261
+Train Epoch: 11 [6600/8780 (75%)] Loss: 0.599061
+Train Epoch: 11 [6800/8780 (77%)] Loss: 0.607437
+Train Epoch: 11 [7000/8780 (80%)] Loss: 0.469361
+Train Epoch: 11 [7200/8780 (82%)] Loss: 0.634694
+Train Epoch: 11 [7400/8780 (84%)] Loss: 0.447454
+Train Epoch: 11 [7600/8780 (87%)] Loss: 0.656890
+Train Epoch: 11 [7800/8780 (89%)] Loss: 0.403278
+Train Epoch: 11 [8000/8780 (91%)] Loss: 0.496761
+Train Epoch: 11 [8200/8780 (93%)] Loss: 0.596661
+Train Epoch: 11 [8400/8780 (96%)] Loss: 0.512722
+Train Epoch: 11 [8600/8780 (98%)] Loss: 0.622206
+Skipping BeamSearch metrics for val at epoch 11 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 11 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 11 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 11 (next at epoch 20)
+    epoch          : 11
+    loss           : 0.5128528818488121
+    grad_norm      : 2.9027316197752953
+    val_loss       : 0.9563849747180939
+    val_CER_(Argmax): 0.12001437446365533
+    val_WER_(Argmax): 0.23436092653072602
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.0579558345286741
+    test_CER_(Argmax): 0.12972847241485147
+    test_WER_(Argmax): 0.2526207744627337
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 12 [0/8780 (0%)] Loss: 0.475961
+Logged spectrograms: original shape torch.Size([32, 128, 1299]), augmented shape torch.Size([32, 128, 1299])
+Train Epoch: 12 [200/8780 (2%)] Loss: 0.540956
+Train Epoch: 12 [400/8780 (5%)] Loss: 0.443354
+Train Epoch: 12 [600/8780 (7%)] Loss: 0.418078
+Train Epoch: 12 [800/8780 (9%)] Loss: 0.411147
+Train Epoch: 12 [1000/8780 (11%)] Loss: 0.490935
+Train Epoch: 12 [1200/8780 (14%)] Loss: 0.473389
+Train Epoch: 12 [1400/8780 (16%)] Loss: 0.500455
+Train Epoch: 12 [1600/8780 (18%)] Loss: 0.600006
+Train Epoch: 12 [1800/8780 (21%)] Loss: 0.498371
+Train Epoch: 12 [2000/8780 (23%)] Loss: 0.426672
+Train Epoch: 12 [2200/8780 (25%)] Loss: 0.542909
+Train Epoch: 12 [2400/8780 (27%)] Loss: 0.581359
+Train Epoch: 12 [2600/8780 (30%)] Loss: 0.442334
+Train Epoch: 12 [2800/8780 (32%)] Loss: 0.520655
+Train Epoch: 12 [3000/8780 (34%)] Loss: 0.512705
+Train Epoch: 12 [3200/8780 (36%)] Loss: 0.525520
+Train Epoch: 12 [3400/8780 (39%)] Loss: 0.502027
+Train Epoch: 12 [3600/8780 (41%)] Loss: 0.547279
+Train Epoch: 12 [3800/8780 (43%)] Loss: 0.533096
+Train Epoch: 12 [4000/8780 (46%)] Loss: 0.351970
+Train Epoch: 12 [4200/8780 (48%)] Loss: 0.536714
+Train Epoch: 12 [4400/8780 (50%)] Loss: 0.461063
+Train Epoch: 12 [4600/8780 (52%)] Loss: 0.556882
+Train Epoch: 12 [4800/8780 (55%)] Loss: 0.414545
+Train Epoch: 12 [5000/8780 (57%)] Loss: 0.571298
+Train Epoch: 12 [5200/8780 (59%)] Loss: 0.612353
+Train Epoch: 12 [5400/8780 (62%)] Loss: 0.500866
+Train Epoch: 12 [5600/8780 (64%)] Loss: 0.490019
+Train Epoch: 12 [5800/8780 (66%)] Loss: 0.485952
+Train Epoch: 12 [6000/8780 (68%)] Loss: 0.426944
+Train Epoch: 12 [6200/8780 (71%)] Loss: 0.467006
+Train Epoch: 12 [6400/8780 (73%)] Loss: 0.577522
+Train Epoch: 12 [6600/8780 (75%)] Loss: 0.408293
+Train Epoch: 12 [6800/8780 (77%)] Loss: 0.397758
+Train Epoch: 12 [7000/8780 (80%)] Loss: 0.404623
+Train Epoch: 12 [7200/8780 (82%)] Loss: 0.398221
+Train Epoch: 12 [7400/8780 (84%)] Loss: 0.496485
+Train Epoch: 12 [7600/8780 (87%)] Loss: 0.603592
+Train Epoch: 12 [7800/8780 (89%)] Loss: 0.466941
+Train Epoch: 12 [8000/8780 (91%)] Loss: 0.450551
+Train Epoch: 12 [8200/8780 (93%)] Loss: 0.526072
+Train Epoch: 12 [8400/8780 (96%)] Loss: 0.557974
+Train Epoch: 12 [8600/8780 (98%)] Loss: 0.432963
+Skipping BeamSearch metrics for val at epoch 12 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 12 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 12 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 12 (next at epoch 20)
+    epoch          : 12
+    loss           : 0.4722136114537716
+    grad_norm      : 2.431038710474968
+    val_loss       : 0.9568620940049489
+    val_CER_(Argmax): 0.11864688149274619
+    val_WER_(Argmax): 0.23156426894542742
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.0411773518375729
+    test_CER_(Argmax): 0.12667041436104962
+    test_WER_(Argmax): 0.248888802074732
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 13 [0/8780 (0%)] Loss: 0.415101
+Logged spectrograms: original shape torch.Size([32, 128, 1317]), augmented shape torch.Size([32, 128, 1317])
+Train Epoch: 13 [200/8780 (2%)] Loss: 0.418865
+Train Epoch: 13 [400/8780 (5%)] Loss: 0.348085
+Train Epoch: 13 [600/8780 (7%)] Loss: 0.358926
+Train Epoch: 13 [800/8780 (9%)] Loss: 0.515326
+Train Epoch: 13 [1000/8780 (11%)] Loss: 0.453355
+Train Epoch: 13 [1200/8780 (14%)] Loss: 0.476198
+Train Epoch: 13 [1400/8780 (16%)] Loss: 0.424959
+Train Epoch: 13 [1600/8780 (18%)] Loss: 0.460208
+Train Epoch: 13 [1800/8780 (21%)] Loss: 0.397465
+Train Epoch: 13 [2000/8780 (23%)] Loss: 0.548674
+Train Epoch: 13 [2200/8780 (25%)] Loss: 0.520791
+Train Epoch: 13 [2400/8780 (27%)] Loss: 0.429768
+Train Epoch: 13 [2600/8780 (30%)] Loss: 0.588922
+Train Epoch: 13 [2800/8780 (32%)] Loss: 0.412878
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [37:42<00:00,  3.88it/s]
+Train Epoch: 13 [3200/8780 (36%)] Loss: 0.438732
+Train Epoch: 13 [3400/8780 (39%)] Loss: 0.476425
+Train Epoch: 13 [3600/8780 (41%)] Loss: 0.478733
+Train Epoch: 13 [3800/8780 (43%)] Loss: 0.408712
+Train Epoch: 13 [4000/8780 (46%)] Loss: 0.470293
+Train Epoch: 13 [4200/8780 (48%)] Loss: 0.452154
+Train Epoch: 13 [4400/8780 (50%)] Loss: 0.411182
+Train Epoch: 13 [4600/8780 (52%)] Loss: 0.510086
+Train Epoch: 13 [4800/8780 (55%)] Loss: 0.356030
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:19<00:00,  4.65it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:19<00:00,  4.63it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [37:02<00:00,  3.95it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.05it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.98it/s]
+train:  36%|████████████████████████████████████████████████▌                                                                                    | 3203/8780 [13:39<23:53,  3.89it/s]
+Train Epoch: 13 [5000/8780 (57%)] Loss: 0.418303
+Train Epoch: 13 [5200/8780 (59%)] Loss: 0.421389
+Train Epoch: 13 [5400/8780 (62%)] Loss: 0.460977
+Train Epoch: 13 [5600/8780 (64%)] Loss: 0.467950
+Train Epoch: 13 [5800/8780 (66%)] Loss: 0.585034
+Train Epoch: 13 [6000/8780 (68%)] Loss: 0.378333
+
+train:  95%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉       | 8314/8780 [35:29<02:05,  3.71it/s]
+Train Epoch: 13 [6400/8780 (73%)] Loss: 0.569709
+Train Epoch: 13 [6600/8780 (75%)] Loss: 0.386509
+Train Epoch: 13 [6800/8780 (77%)] Loss: 0.369718
+Train Epoch: 13 [7000/8780 (80%)] Loss: 0.378427
+Train Epoch: 13 [7200/8780 (82%)] Loss: 0.635462
+Train Epoch: 13 [7400/8780 (84%)] Loss: 0.450557
+Train Epoch: 13 [7600/8780 (87%)] Loss: 0.528804
+Train Epoch: 13 [7800/8780 (89%)] Loss: 0.371118
+Train Epoch: 13 [8000/8780 (91%)] Loss: 0.525440
+Train Epoch: 13 [8200/8780 (93%)] Loss: 0.509037
+Train Epoch: 13 [8400/8780 (96%)] Loss: 0.373522
+Train Epoch: 13 [8600/8780 (98%)] Loss: 0.432215
+Skipping BeamSearch metrics for val at epoch 13 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 13 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 13 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 13 (next at epoch 20)
+    epoch          : 13
+    loss           : 0.4425937736034393
+    grad_norm      : 2.4860777130722997
+    val_loss       : 0.9556442009078132
+    val_CER_(Argmax): 0.11830000381063487
+    val_WER_(Argmax): 0.23250916950513936
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 1.035268377998601
+    test_CER_(Argmax): 0.12316183724459143
+    test_WER_(Argmax): 0.24433821912276016
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Train Epoch: 14 [0/8780 (0%)] Loss: 0.385078
+Logged spectrograms: original shape torch.Size([32, 128, 1337]), augmented shape torch.Size([32, 128, 1337])
+Train Epoch: 14 [200/8780 (2%)] Loss: 0.450516
+Train Epoch: 14 [400/8780 (5%)] Loss: 0.335863
+Train Epoch: 14 [600/8780 (7%)] Loss: 0.478041
+Train Epoch: 14 [800/8780 (9%)] Loss: 0.346078
+Train Epoch: 14 [1000/8780 (11%)] Loss: 0.499519
+Train Epoch: 14 [1200/8780 (14%)] Loss: 0.380150
+Train Epoch: 14 [1400/8780 (16%)] Loss: 0.515686
+Train Epoch: 14 [1600/8780 (18%)] Loss: 0.411557
+Train Epoch: 14 [1800/8780 (21%)] Loss: 0.417037
+Train Epoch: 14 [2000/8780 (23%)] Loss: 0.445534
+Train Epoch: 14 [2200/8780 (25%)] Loss: 0.471383
+Train Epoch: 14 [2400/8780 (27%)] Loss: 0.376635
+Train Epoch: 14 [2600/8780 (30%)] Loss: 0.503634
+Train Epoch: 14 [2800/8780 (32%)] Loss: 0.364417
+Train Epoch: 14 [3000/8780 (34%)] Loss: 0.417454
+Train Epoch: 14 [3200/8780 (36%)] Loss: 0.495585
+Train Epoch: 14 [3400/8780 (39%)] Loss: 0.456599
+Train Epoch: 14 [3600/8780 (41%)] Loss: 0.427154
+Train Epoch: 14 [3800/8780 (43%)] Loss: 0.334112
+Train Epoch: 14 [4000/8780 (46%)] Loss: 0.459174
+Train Epoch: 14 [4200/8780 (48%)] Loss: 0.540812
+Train Epoch: 14 [4400/8780 (50%)] Loss: 0.515187
+Train Epoch: 14 [4600/8780 (52%)] Loss: 0.524668
+Train Epoch: 14 [4800/8780 (55%)] Loss: 0.318179
+Train Epoch: 14 [5000/8780 (57%)] Loss: 0.526659
+Train Epoch: 14 [5200/8780 (59%)] Loss: 0.385246
+Train Epoch: 14 [5400/8780 (62%)] Loss: 0.384292
+Train Epoch: 14 [5600/8780 (64%)] Loss: 0.447107
+Train Epoch: 14 [5800/8780 (66%)] Loss: 0.456904
+Train Epoch: 14 [6000/8780 (68%)] Loss: 0.416164
+Train Epoch: 14 [6200/8780 (71%)] Loss: 0.468759
+Train Epoch: 14 [6400/8780 (73%)] Loss: 0.462628
+Train Epoch: 14 [6600/8780 (75%)] Loss: 0.424566
+Train Epoch: 14 [6800/8780 (77%)] Loss: 0.441722
+Train Epoch: 14 [7000/8780 (80%)] Loss: 0.416827
+Train Epoch: 14 [7200/8780 (82%)] Loss: 0.376163
+Train Epoch: 14 [7400/8780 (84%)] Loss: 0.456475
+Train Epoch: 14 [7600/8780 (87%)] Loss: 0.477407
+Train Epoch: 14 [7800/8780 (89%)] Loss: 0.360117
+Train Epoch: 14 [8000/8780 (91%)] Loss: 0.572994
+Train Epoch: 14 [8200/8780 (93%)] Loss: 0.426942
+Train Epoch: 14 [8400/8780 (96%)] Loss: 0.368418
+Train Epoch: 14 [8600/8780 (98%)] Loss: 0.413473
+Skipping BeamSearch metrics for val at epoch 14 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 14 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 14 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 14 (next at epoch 20)
+    epoch          : 14
+    loss           : 0.41415134504437445
+    grad_norm      : 2.50572615146637
+    val_loss       : 0.9123905632230971
+    val_CER_(Argmax): 0.11513419700503752
+    val_WER_(Argmax): 0.22318886120699008
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9912668006575626
+    test_CER_(Argmax): 0.12046991771270922
+    test_WER_(Argmax): 0.23781608080375402
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 15 [0/8780 (0%)] Loss: 0.336208
+Logged spectrograms: original shape torch.Size([32, 128, 1303]), augmented shape torch.Size([32, 128, 1303])
+Train Epoch: 15 [200/8780 (2%)] Loss: 0.524585
+Train Epoch: 15 [400/8780 (5%)] Loss: 0.358592
+Train Epoch: 15 [600/8780 (7%)] Loss: 0.479348
+Train Epoch: 15 [800/8780 (9%)] Loss: 0.369642
+Train Epoch: 15 [1000/8780 (11%)] Loss: 0.406204
+Train Epoch: 15 [1200/8780 (14%)] Loss: 0.437390
+Train Epoch: 15 [1400/8780 (16%)] Loss: 0.392808
+Train Epoch: 15 [1600/8780 (18%)] Loss: 0.433628
+Train Epoch: 15 [1800/8780 (21%)] Loss: 0.425404
+Train Epoch: 15 [2000/8780 (23%)] Loss: 0.492732
+Train Epoch: 15 [2200/8780 (25%)] Loss: 0.331911
+Train Epoch: 15 [2400/8780 (27%)] Loss: 0.454214
+Train Epoch: 15 [2600/8780 (30%)] Loss: 0.337408
+Train Epoch: 15 [2800/8780 (32%)] Loss: 0.359354
+Train Epoch: 15 [3000/8780 (34%)] Loss: 0.373522
+Train Epoch: 15 [3200/8780 (36%)] Loss: 0.409989
+Train Epoch: 15 [3400/8780 (39%)] Loss: 0.493562
+Train Epoch: 15 [3600/8780 (41%)] Loss: 0.336729
+Train Epoch: 15 [3800/8780 (43%)] Loss: 0.425036
+Train Epoch: 15 [4000/8780 (46%)] Loss: 0.337895
+Train Epoch: 15 [4200/8780 (48%)] Loss: 0.350045
+Train Epoch: 15 [4400/8780 (50%)] Loss: 0.508976
+Train Epoch: 15 [4600/8780 (52%)] Loss: 0.394619
+Train Epoch: 15 [4800/8780 (55%)] Loss: 0.360115
+Train Epoch: 15 [5000/8780 (57%)] Loss: 0.372703
+Train Epoch: 15 [5200/8780 (59%)] Loss: 0.393924
+Train Epoch: 15 [5400/8780 (62%)] Loss: 0.533727
+Train Epoch: 15 [5600/8780 (64%)] Loss: 0.482701
+Train Epoch: 15 [5800/8780 (66%)] Loss: 0.420589
+Train Epoch: 15 [6000/8780 (68%)] Loss: 0.430018
+Train Epoch: 15 [6200/8780 (71%)] Loss: 0.405686
+Train Epoch: 15 [6400/8780 (73%)] Loss: 0.494329
+Train Epoch: 15 [6600/8780 (75%)] Loss: 0.483851
+Train Epoch: 15 [6800/8780 (77%)] Loss: 0.394611
+Train Epoch: 15 [7000/8780 (80%)] Loss: 0.468495
+Train Epoch: 15 [7200/8780 (82%)] Loss: 0.422409
+Train Epoch: 15 [7400/8780 (84%)] Loss: 0.373414
+Train Epoch: 15 [7600/8780 (87%)] Loss: 0.359427
+Train Epoch: 15 [7800/8780 (89%)] Loss: 0.468693
+Train Epoch: 15 [8000/8780 (91%)] Loss: 0.312856
+Train Epoch: 15 [8200/8780 (93%)] Loss: 0.347380
+Train Epoch: 15 [8400/8780 (96%)] Loss: 0.285968
+Train Epoch: 15 [8600/8780 (98%)] Loss: 0.483245
+Skipping BeamSearch metrics for val at epoch 15 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 15 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 15 (next at epoch 20)
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [37:29<00:00,  3.90it/s]
+Skipping predictions logging for test at epoch 15 (next at epoch 20)
+    epoch          : 15
+    loss           : 0.3803260792791843
+    grad_norm      : 2.2056435590982435
+    val_loss       : 0.9178033643298679
+    val_CER_(Argmax): 0.1129527210937191
+    val_WER_(Argmax): 0.22328967331112642
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9848661843849265
+    test_CER_(Argmax): 0.11933133251957766
+    test_WER_(Argmax): 0.23403969625279866
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving checkpoint: /home/humtech/dla_vals/ASR/saved_bpe/testing/checkpoint-epoch15.pth ...
+Train Epoch: 16 [0/8780 (0%)] Loss: 0.377101
+Logged spectrograms: original shape torch.Size([32, 128, 1346]), augmented shape torch.Size([32, 128, 1346])
+Train Epoch: 16 [200/8780 (2%)] Loss: 0.266102
+Train Epoch: 16 [400/8780 (5%)] Loss: 0.362110
+Train Epoch: 16 [600/8780 (7%)] Loss: 0.389366
+Train Epoch: 16 [800/8780 (9%)] Loss: 0.372017
+Train Epoch: 16 [1000/8780 (11%)] Loss: 0.448735
+Train Epoch: 16 [1200/8780 (14%)] Loss: 0.403410
+Train Epoch: 16 [1400/8780 (16%)] Loss: 0.359949
+Train Epoch: 16 [1600/8780 (18%)] Loss: 0.414502
+Train Epoch: 16 [1800/8780 (21%)] Loss: 0.363777
+Train Epoch: 16 [2000/8780 (23%)] Loss: 0.522936
+Train Epoch: 16 [2200/8780 (25%)] Loss: 0.488619
+Train Epoch: 16 [2400/8780 (27%)] Loss: 0.423168
+Train Epoch: 16 [2600/8780 (30%)] Loss: 0.369287
+Train Epoch: 16 [2800/8780 (32%)] Loss: 0.454793
+Train Epoch: 16 [3000/8780 (34%)] Loss: 0.459544
+Train Epoch: 16 [3200/8780 (36%)] Loss: 0.462385
+Train Epoch: 16 [3400/8780 (39%)] Loss: 0.369333
+Train Epoch: 16 [3600/8780 (41%)] Loss: 0.386461
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.82it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:21<00:00,  4.19it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [38:45<00:00,  3.77it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:22<00:00,  4.05it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:20<00:00,  4.39it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [39:08<00:00,  3.74it/s]
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.07it/s]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.07it/s]
+train:  58%|█████████████████████████████████████████▊                              | 5103/8780 [21:54<14:59,  4.09it/s]
+Train Epoch: 16 [3800/8780 (43%)] Loss: 0.470761
+Train Epoch: 16 [4000/8780 (46%)] Loss: 0.413837
+Train Epoch: 16 [4200/8780 (48%)] Loss: 0.322950
+Train Epoch: 16 [4400/8780 (50%)] Loss: 0.486049
+Train Epoch: 16 [4600/8780 (52%)] Loss: 0.342724
+Train Epoch: 16 [4800/8780 (55%)] Loss: 0.425930
+Train Epoch: 16 [5000/8780 (57%)] Loss: 0.405700
+Train Epoch: 16 [5200/8780 (59%)] Loss: 0.386148
+Train Epoch: 16 [5400/8780 (62%)] Loss: 0.439685
+Train Epoch: 16 [5600/8780 (64%)] Loss: 0.398722
+Train Epoch: 16 [5800/8780 (66%)] Loss: 0.412703
+Train Epoch: 16 [6000/8780 (68%)] Loss: 0.317580
+Train Epoch: 16 [6200/8780 (71%)] Loss: 0.416114
+Train Epoch: 16 [6400/8780 (73%)] Loss: 0.409648
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [37:59<00:00,  3.85it/s]
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [00:19<00:00,  4.60it/s]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.96it/s]
+train:  45%|████████████████████████████████▎                                       | 3933/8780 [16:21<19:38,  4.11it/s]
+Train Epoch: 16 [6800/8780 (77%)] Loss: 0.462183
+Train Epoch: 16 [7000/8780 (80%)] Loss: 0.400543
+Train Epoch: 16 [7200/8780 (82%)] Loss: 0.381168
+Train Epoch: 16 [7400/8780 (84%)] Loss: 0.441662
+Train Epoch: 16 [7600/8780 (87%)] Loss: 0.463067
+Train Epoch: 16 [7800/8780 (89%)] Loss: 0.550346
+Train Epoch: 16 [8000/8780 (91%)] Loss: 0.430901
+Train Epoch: 16 [8200/8780 (93%)] Loss: 0.457573
+Train Epoch: 16 [8400/8780 (96%)] Loss: 0.413377
+Train Epoch: 16 [8600/8780 (98%)] Loss: 0.371267
+Skipping BeamSearch metrics for val at epoch 16 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 16 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 16 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 16 (next at epoch 20)
+    epoch          : 16
+    loss           : 0.37394081182777883
+    grad_norm      : 2.235115670859814
+    val_loss       : 0.8931252525912391
+    val_CER_(Argmax): 0.10926865398635556
+    val_WER_(Argmax): 0.21429854361502618
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9597488544557405
+    test_CER_(Argmax): 0.11533667370032975
+    test_WER_(Argmax): 0.22783614531707908
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 17 [0/8780 (0%)] Loss: 0.417857
+Logged spectrograms: original shape torch.Size([32, 128, 1308]), augmented shape torch.Size([32, 128, 1308])
+Train Epoch: 17 [200/8780 (2%)] Loss: 0.280634
+Train Epoch: 17 [400/8780 (5%)] Loss: 0.321594
+Train Epoch: 17 [600/8780 (7%)] Loss: 0.311254
+Train Epoch: 17 [800/8780 (9%)] Loss: 0.349430
+Train Epoch: 17 [1000/8780 (11%)] Loss: 0.267910
+Train Epoch: 17 [1200/8780 (14%)] Loss: 0.355769
+Train Epoch: 17 [1400/8780 (16%)] Loss: 0.436217
+Train Epoch: 17 [1600/8780 (18%)] Loss: 0.367898
+Train Epoch: 17 [1800/8780 (21%)] Loss: 0.361521
+Train Epoch: 17 [2000/8780 (23%)] Loss: 0.475214
+Train Epoch: 17 [2200/8780 (25%)] Loss: 0.406864
+Train Epoch: 17 [2400/8780 (27%)] Loss: 0.403572
+Train Epoch: 17 [2600/8780 (30%)] Loss: 0.392024
+Train Epoch: 17 [2800/8780 (32%)] Loss: 0.407759
+Train Epoch: 17 [3000/8780 (34%)] Loss: 0.336342
+Train Epoch: 17 [3200/8780 (36%)] Loss: 0.478093
+Train Epoch: 17 [3400/8780 (39%)] Loss: 0.428887
+Train Epoch: 17 [3600/8780 (41%)] Loss: 0.408027
+Train Epoch: 17 [3800/8780 (43%)] Loss: 0.320010
+Train Epoch: 17 [4000/8780 (46%)] Loss: 0.390226
+Train Epoch: 17 [4200/8780 (48%)] Loss: 0.429373
+Train Epoch: 17 [4400/8780 (50%)] Loss: 0.368775
+Train Epoch: 17 [4600/8780 (52%)] Loss: 0.286582
+Train Epoch: 17 [4800/8780 (55%)] Loss: 0.466522
+Train Epoch: 17 [5000/8780 (57%)] Loss: 0.322587
+Train Epoch: 17 [5200/8780 (59%)] Loss: 0.267778
+Train Epoch: 17 [5400/8780 (62%)] Loss: 0.474846
+Train Epoch: 17 [5600/8780 (64%)] Loss: 0.370309
+Train Epoch: 17 [5800/8780 (66%)] Loss: 0.417641
+Train Epoch: 17 [6000/8780 (68%)] Loss: 0.490246
+Train Epoch: 17 [6200/8780 (71%)] Loss: 0.308047
+Train Epoch: 17 [6400/8780 (73%)] Loss: 0.343307
+Train Epoch: 17 [6600/8780 (75%)] Loss: 0.456486
+Train Epoch: 17 [6800/8780 (77%)] Loss: 0.394984
+Train Epoch: 17 [7000/8780 (80%)] Loss: 0.408142
+Train Epoch: 17 [7200/8780 (82%)] Loss: 0.358344
+Train Epoch: 17 [7400/8780 (84%)] Loss: 0.369334
+Train Epoch: 17 [7600/8780 (87%)] Loss: 0.366940
+Train Epoch: 17 [7800/8780 (89%)] Loss: 0.386566
+Train Epoch: 17 [8000/8780 (91%)] Loss: 0.328855
+Train Epoch: 17 [8200/8780 (93%)] Loss: 0.334332
+Train Epoch: 17 [8400/8780 (96%)] Loss: 0.431549
+Train Epoch: 17 [8600/8780 (98%)] Loss: 0.327424
+Skipping BeamSearch metrics for val at epoch 17 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 17 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 17 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 17 (next at epoch 20)
+    epoch          : 17
+    loss           : 0.35533865831792355
+    grad_norm      : 2.354922786951065
+    val_loss       : 0.9005899965763092
+    val_CER_(Argmax): 0.10947565619596979
+    val_WER_(Argmax): 0.2146587599599948
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9681204162214113
+    test_CER_(Argmax): 0.11498109169652182
+    test_WER_(Argmax): 0.22841289313340027
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Train Epoch: 18 [0/8780 (0%)] Loss: 0.415700
+Logged spectrograms: original shape torch.Size([32, 128, 1314]), augmented shape torch.Size([32, 128, 1314])
+Train Epoch: 18 [200/8780 (2%)] Loss: 0.324595
+Train Epoch: 18 [400/8780 (5%)] Loss: 0.295283
+Train Epoch: 18 [600/8780 (7%)] Loss: 0.287658
+Train Epoch: 18 [800/8780 (9%)] Loss: 0.305076
+Train Epoch: 18 [1000/8780 (11%)] Loss: 0.383927
+Train Epoch: 18 [1200/8780 (14%)] Loss: 0.299881
+Train Epoch: 18 [1400/8780 (16%)] Loss: 0.390106
+Train Epoch: 18 [1600/8780 (18%)] Loss: 0.359355
+Train Epoch: 18 [1800/8780 (21%)] Loss: 0.375067
+Train Epoch: 18 [2000/8780 (23%)] Loss: 0.325842
+Train Epoch: 18 [2200/8780 (25%)] Loss: 0.400663
+Train Epoch: 18 [2400/8780 (27%)] Loss: 0.487261
+Train Epoch: 18 [2600/8780 (30%)] Loss: 0.377410
+Train Epoch: 18 [2800/8780 (32%)] Loss: 0.294616
+Train Epoch: 18 [3000/8780 (34%)] Loss: 0.350060
+Train Epoch: 18 [3200/8780 (36%)] Loss: 0.507199
+Train Epoch: 18 [3400/8780 (39%)] Loss: 0.294930
+Train Epoch: 18 [3600/8780 (41%)] Loss: 0.329584
+Train Epoch: 18 [3800/8780 (43%)] Loss: 0.388784
+Train Epoch: 18 [4000/8780 (46%)] Loss: 0.294233
+Train Epoch: 18 [4200/8780 (48%)] Loss: 0.336203
+Train Epoch: 18 [4400/8780 (50%)] Loss: 0.384215
+Train Epoch: 18 [4600/8780 (52%)] Loss: 0.347946
+Train Epoch: 18 [4800/8780 (55%)] Loss: 0.364284
+Train Epoch: 18 [5000/8780 (57%)] Loss: 0.361534
+Train Epoch: 18 [5200/8780 (59%)] Loss: 0.421537
+Train Epoch: 18 [5400/8780 (62%)] Loss: 0.332358
+Train Epoch: 18 [5600/8780 (64%)] Loss: 0.343106
+Train Epoch: 18 [5800/8780 (66%)] Loss: 0.383855
+Train Epoch: 18 [6000/8780 (68%)] Loss: 0.381230
+Train Epoch: 18 [6200/8780 (71%)] Loss: 0.375722
+Train Epoch: 18 [6400/8780 (73%)] Loss: 0.360581
+Train Epoch: 18 [6600/8780 (75%)] Loss: 0.418849
+Train Epoch: 18 [6800/8780 (77%)] Loss: 0.392293
+Train Epoch: 18 [7000/8780 (80%)] Loss: 0.426531
+Train Epoch: 18 [7200/8780 (82%)] Loss: 0.451324
+Train Epoch: 18 [7400/8780 (84%)] Loss: 0.388405
+Train Epoch: 18 [7600/8780 (87%)] Loss: 0.396925
+Train Epoch: 18 [7800/8780 (89%)] Loss: 0.351442
+Train Epoch: 18 [8000/8780 (91%)] Loss: 0.351884
+Train Epoch: 18 [8200/8780 (93%)] Loss: 0.341895
+Train Epoch: 18 [8400/8780 (96%)] Loss: 0.326028
+
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [36:05<00:00,  4.05it/s]
+Skipping BeamSearch metrics for val at epoch 18 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 18 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 18 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 18 (next at epoch 20)
+    epoch          : 18
+    loss           : 0.34004687927663324
+    grad_norm      : 2.045230531990528
+    val_loss       : 0.8807230909665426
+    val_CER_(Argmax): 0.10602705564518675
+    val_WER_(Argmax): 0.2090311729383978
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9398888699386431
+    test_CER_(Argmax): 0.11189635279180674
+    test_WER_(Argmax): 0.22306184026040385
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 19 [0/8780 (0%)] Loss: 0.321274
+Logged spectrograms: original shape torch.Size([32, 128, 1341]), augmented shape torch.Size([32, 128, 1341])
+Train Epoch: 19 [200/8780 (2%)] Loss: 0.341601
+Train Epoch: 19 [400/8780 (5%)] Loss: 0.354031
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.23it/s]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.11it/s]
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:36<00:00,  4.11it/s]
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.19it/s]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.11it/s]
+train:  46%|█████████████████████████████████▎                                      | 4069/8780 [16:31<19:09,  4.10it/s]
+Train Epoch: 19 [600/8780 (7%)] Loss: 0.383800
+Train Epoch: 19 [800/8780 (9%)] Loss: 0.278214
+Train Epoch: 19 [1000/8780 (11%)] Loss: 0.351990
+Train Epoch: 19 [1200/8780 (14%)] Loss: 0.343238
+Train Epoch: 19 [1400/8780 (16%)] Loss: 0.377738
+Train Epoch: 19 [1600/8780 (18%)] Loss: 0.332021
+Train Epoch: 19 [1800/8780 (21%)] Loss: 0.362790
+Train Epoch: 19 [2000/8780 (23%)] Loss: 0.281120
+Train Epoch: 19 [2200/8780 (25%)] Loss: 0.334449
+Train Epoch: 19 [2400/8780 (27%)] Loss: 0.355681
+Train Epoch: 19 [2600/8780 (30%)] Loss: 0.272357
+Train Epoch: 19 [2800/8780 (32%)] Loss: 0.385360
+Train Epoch: 19 [3000/8780 (34%)] Loss: 0.406648
+Train Epoch: 19 [3200/8780 (36%)] Loss: 0.411750
+Train Epoch: 19 [3400/8780 (39%)] Loss: 0.371718
+Train Epoch: 19 [3600/8780 (41%)] Loss: 0.335716
+Train Epoch: 19 [3800/8780 (43%)] Loss: 0.422489
+Train Epoch: 19 [4000/8780 (46%)] Loss: 0.283372
+Train Epoch: 19 [4200/8780 (48%)] Loss: 0.303966
+Train Epoch: 19 [4400/8780 (50%)] Loss: 0.444279
+Train Epoch: 19 [4600/8780 (52%)] Loss: 0.332970
+Train Epoch: 19 [4800/8780 (55%)] Loss: 0.338981
+Train Epoch: 19 [5000/8780 (57%)] Loss: 0.462780
+Train Epoch: 19 [5200/8780 (59%)] Loss: 0.393594
+Train Epoch: 19 [5400/8780 (62%)] Loss: 0.294170
+Train Epoch: 19 [5600/8780 (64%)] Loss: 0.289680
+Train Epoch: 19 [5800/8780 (66%)] Loss: 0.347342
+Train Epoch: 19 [6000/8780 (68%)] Loss: 0.335648
+Train Epoch: 19 [6200/8780 (71%)] Loss: 0.388134
+Train Epoch: 19 [6400/8780 (73%)] Loss: 0.389730
+Train Epoch: 19 [6600/8780 (75%)] Loss: 0.316089
+Train Epoch: 19 [6800/8780 (77%)] Loss: 0.407127
+Train Epoch: 19 [7000/8780 (80%)] Loss: 0.324557
+Train Epoch: 19 [7200/8780 (82%)] Loss: 0.500280
+Train Epoch: 19 [7400/8780 (84%)] Loss: 0.325385
+Train Epoch: 19 [7600/8780 (87%)] Loss: 0.306707
+Train Epoch: 19 [7800/8780 (89%)] Loss: 0.258244
+Train Epoch: 19 [8000/8780 (91%)] Loss: 0.476963
+Train Epoch: 19 [8200/8780 (93%)] Loss: 0.374843
+Train Epoch: 19 [8400/8780 (96%)] Loss: 0.236955
+Train Epoch: 19 [8600/8780 (98%)] Loss: 0.268044
+Skipping BeamSearch metrics for val at epoch 19 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 19 (next at epoch 20)
+Skipping BeamSearch metrics for test at epoch 19 (next at epoch 20)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 19 (next at epoch 20)
+    epoch          : 19
+    loss           : 0.3301746321469545
+    grad_norm      : 2.1688919857144358
+    val_loss       : 0.8672670592864354
+    val_CER_(Argmax): 0.10581587227753737
+    val_WER_(Argmax): 0.20703880327134105
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9404304079387499
+    test_CER_(Argmax): 0.11056770805444963
+    test_WER_(Argmax): 0.22206213592273744
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 20 [0/8780 (0%)] Loss: 0.433906
+Logged spectrograms: original shape torch.Size([32, 128, 1321]), augmented shape torch.Size([32, 128, 1321])
+Train Epoch: 20 [200/8780 (2%)] Loss: 0.389476
+Train Epoch: 20 [400/8780 (5%)] Loss: 0.364080
+Train Epoch: 20 [600/8780 (7%)] Loss: 0.395151
+Train Epoch: 20 [800/8780 (9%)] Loss: 0.278377
+Train Epoch: 20 [1000/8780 (11%)] Loss: 0.403282
+Train Epoch: 20 [1200/8780 (14%)] Loss: 0.479845
+Train Epoch: 20 [1400/8780 (16%)] Loss: 0.292496
+Train Epoch: 20 [1600/8780 (18%)] Loss: 0.355460
+Train Epoch: 20 [1800/8780 (21%)] Loss: 0.325472
+Train Epoch: 20 [2000/8780 (23%)] Loss: 0.316796
+Train Epoch: 20 [2200/8780 (25%)] Loss: 0.480341
+Train Epoch: 20 [2400/8780 (27%)] Loss: 0.324789
+Train Epoch: 20 [2600/8780 (30%)] Loss: 0.373372
+Train Epoch: 20 [2800/8780 (32%)] Loss: 0.368019
+Train Epoch: 20 [3000/8780 (34%)] Loss: 0.331672
+Train Epoch: 20 [3200/8780 (36%)] Loss: 0.243576
+Train Epoch: 20 [3400/8780 (39%)] Loss: 0.347038
+Train Epoch: 20 [3600/8780 (41%)] Loss: 0.263905
+Train Epoch: 20 [3800/8780 (43%)] Loss: 0.337268
+Train Epoch: 20 [4000/8780 (46%)] Loss: 0.310962
+Train Epoch: 20 [4200/8780 (48%)] Loss: 0.378192
+Train Epoch: 20 [4400/8780 (50%)] Loss: 0.298298
+Train Epoch: 20 [4600/8780 (52%)] Loss: 0.359007
+Train Epoch: 20 [4800/8780 (55%)] Loss: 0.280031
+Train Epoch: 20 [5000/8780 (57%)] Loss: 0.483856
+Train Epoch: 20 [5200/8780 (59%)] Loss: 0.272187
+Train Epoch: 20 [5400/8780 (62%)] Loss: 0.301956
+Train Epoch: 20 [5600/8780 (64%)] Loss: 0.374591
+Train Epoch: 20 [5800/8780 (66%)] Loss: 0.284601
+Train Epoch: 20 [6000/8780 (68%)] Loss: 0.306713
+Train Epoch: 20 [6200/8780 (71%)] Loss: 0.336664
+Train Epoch: 20 [6400/8780 (73%)] Loss: 0.369576
+Train Epoch: 20 [6600/8780 (75%)] Loss: 0.376218
+Train Epoch: 20 [6800/8780 (77%)] Loss: 0.341756
+Train Epoch: 20 [7000/8780 (80%)] Loss: 0.286121
+Train Epoch: 20 [7200/8780 (82%)] Loss: 0.326918
+Train Epoch: 20 [7400/8780 (84%)] Loss: 0.458411
+Train Epoch: 20 [7600/8780 (87%)] Loss: 0.355275
+Train Epoch: 20 [7800/8780 (89%)] Loss: 0.408312
+Train Epoch: 20 [8000/8780 (91%)] Loss: 0.439439
+Train Epoch: 20 [8200/8780 (93%)] Loss: 0.348810
+Train Epoch: 20 [8400/8780 (96%)] Loss: 0.353290
+
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:40<00:00,  4.10it/s]
+================================================================================
+[TRAIN] Epoch 20: Logged 10 predictions (sampled from 1408 total) | Avg WER: 10.66% | Avg CER: 4.75%
+Prediction Examples for TRAIN (Epoch 20):
+Example 1:
+  Audio:       882-123266-0024.flac
+  Target:      'sometimes a sharp turn would bring us suddenly within a short distance of one of these spectres and i was filled with loathing at the sight of a huge deformed head the skin shining and hairless and repulsive sores visible through the gaps in the poor creatures wretched rags'
+  Prediction:  'sometimes to sharp turn would bring us suddenly within a short distance of one of these spectres and i was filled with loathing at the side of a huge to formed head this skin shining and hairless and repulsive sore visible through the gaps in the poor creatures wretched rags'
+  WER: 12.24% | CER: 4.01%
+Example 2:
+  Audio:       1898-145702-0014.flac
+  Target:      'i know enough and can help myself splendidly then he went by another way through the window secretly and in all haste back to his comrades he told them how the dragon had been outwitted by his grandmother'
+  Prediction:  'i know enough and can help myself splendidly then he went by another way through the window secretly and in all haste back to his comrades he told them how the dragon had been outwoodted by his grandmother'
+  WER: 2.63% | CER: 1.47%
+Example 3:
+  Audio:       6284-63091-0074.flac
+  Target:      'what was that susan what was that demanded the boy nothin child nothin only a door shuttin somewhere or a window at that moment a girls voice caroled shrilly from the street hullo keith how do you do were awfully glad to see you out again'
+  Prediction:  'what was that easy one was that demanded the boy not child not only a door she somewhere or window at that moment a girls voice carroed shrilly from the streets hello how do you do were awful we glad to see you out again'
+  WER: 26.09% | CER: 14.29%
+--
+================================================================================
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Logging predictions for val at epoch 20
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [00:19<00:00,  4.54it/s]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.92it/s]
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:51<00:00,  4.08it/s]
+val: 100%|██████████████████████████████████████████████████████████████████████████████| 90/90 [03:15<00:00,  2.17s/it]
+test: 100%|█████████████████████████████████████████████████████████████████████████████| 92/92 [03:24<00:00,  2.22s/it]
+train:   3%|█▉                                                                       | 231/8780 [00:56<33:51,  4.21it/s]
+================================================================================
+[VAL] Epoch 20: Logged 10 predictions (sampled from 2864 total) | Avg WER: 19.07% | Avg CER: 10.21%
+Prediction Examples for VAL (Epoch 20):
+Example 1:
+  Audio:       7641-96252-0003.flac
+  Target:      'with an equal degree of wickedness one man may die on the wheel and another in the bosom of his family'
+  Prediction:  'with an equal degree of wickedness one man may die on the wheel in another in the bosom of his family'
+  WER: 4.76% | CER: 1.96%
+Example 2:
+  Audio:       6841-88294-0002.flac
+  Target:      'at the same instant i heard the rip of steel through cloth and felt a sharp stab in my left leg'
+  Prediction:  'at the same instant entered to heard the rip of steelil drew cloth and felt the sharp stab him the left leg'
+  WER: 33.33% | CER: 27.37%
+Example 3:
+  Audio:       4323-55228-0039.flac
+  Target:      'i wonder if you think i can get ready to be married in five days'
+  Prediction:  'i wonder if you think i can get ready to be married in five days'
+  WER: 0.00% | CER: 0.00%
+--
+================================================================================
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Logging predictions for test at epoch 20
+================================================================================
+[TEST] Epoch 20: Logged 10 predictions (sampled from 2939 total) | Avg WER: 27.83% | Avg CER: 12.51%
+Prediction Examples for TEST (Epoch 20):
+Example 1:
+  Audio:       3080-5040-0007.flac
+  Target:      'yet in earnest your father will not find my brother peyton wanting in civility though he is not a man of much compliment unless it be in his letters to me nor an unreasonable person in anything so he will allow him out of his kindness to his wife to set a higher value upon her sister than she deserves'
+  Prediction:  'yet in earnest your father will not find my brother patton wanting in civility though he is not a man of much compliment unless it be in his letters for me nor an unreasonable person in anything so he will allow him out of his kindness to his wife to set high a value upon her sister and she deserves'
+  WER: 8.33% | CER: 3.64%
+Example 2:
+  Audio:       1688-142285-0039.flac
+  Target:      'not exactly replied margaret smiling'
+  Prediction:  'not exactly replied margaret smiling'
+  WER: 0.00% | CER: 0.00%
+Example 3:
+  Audio:       4294-35475-0022.flac
+  Target:      'the grandame whom he supplied with fagots the merchant whom he rescued from robbers the kings councillor to whom he gave aid all became his friends up and down the land to beggar or lord homeless wanderer or high born dame he gladly gave unselfish service all unsought and such as he helped straightway became his friends'
+  Prediction:  'we grand dame whom he supplied with fagots the merchant whom we rescued from robbers the kings counsellor to whom he gave aed all became his friends up and down the land beggar or lorded homeless wander verer high born da he gladly gave unself for service allad sought and such as he helped straight away became news friends'
+  WER: 31.58% | CER: 9.66%
+--
+================================================================================
+    epoch          : 20
+    loss           : 0.3144358583539724
+    grad_norm      : 2.05179007768631
+    val_loss       : 0.8671893662876553
+    val_CER_(Argmax): 0.10478380071389212
+    val_WER_(Argmax): 0.20463831383884448
+    val_CER_(BeamSearch): 0.10335471105865669
+    val_WER_(BeamSearch): 0.2034281276053059
+    test_loss      : 0.921104935200318
+    test_CER_(Argmax): 0.10792156590763391
+    test_WER_(Argmax): 0.2150276926718842
+    test_CER_(BeamSearch): 0.10661283854355755
+    test_WER_(BeamSearch): 0.213407697866899
+Saving current best: model_best.pth ...
+Train Epoch: 21 [0/8780 (0%)] Loss: 0.393264
+Logged spectrograms: original shape torch.Size([32, 128, 1286]), augmented shape torch.Size([32, 128, 1286])
+Train Epoch: 21 [200/8780 (2%)] Loss: 0.231528
+Train Epoch: 21 [400/8780 (5%)] Loss: 0.263424
+Train Epoch: 21 [600/8780 (7%)] Loss: 0.226223
+Train Epoch: 21 [800/8780 (9%)] Loss: 0.253146
+Train Epoch: 21 [1000/8780 (11%)] Loss: 0.347065
+Train Epoch: 21 [1200/8780 (14%)] Loss: 0.375398
+Train Epoch: 21 [1400/8780 (16%)] Loss: 0.347593
+Train Epoch: 21 [1600/8780 (18%)] Loss: 0.331464
+Train Epoch: 21 [1800/8780 (21%)] Loss: 0.239569
+Train Epoch: 21 [2000/8780 (23%)] Loss: 0.294228
+Train Epoch: 21 [2200/8780 (25%)] Loss: 0.296422
+Train Epoch: 21 [2400/8780 (27%)] Loss: 0.277006
+Train Epoch: 21 [2600/8780 (30%)] Loss: 0.405024
+Train Epoch: 21 [2800/8780 (32%)] Loss: 0.385282
+Train Epoch: 21 [3000/8780 (34%)] Loss: 0.423301
+Train Epoch: 21 [3200/8780 (36%)] Loss: 0.266000
+Train Epoch: 21 [3400/8780 (39%)] Loss: 0.417284
+Train Epoch: 21 [3600/8780 (41%)] Loss: 0.295947
+Train Epoch: 21 [3800/8780 (43%)] Loss: 0.321805
+Train Epoch: 21 [4000/8780 (46%)] Loss: 0.424163
+Train Epoch: 21 [4200/8780 (48%)] Loss: 0.257237
+Train Epoch: 21 [4400/8780 (50%)] Loss: 0.313569
+Train Epoch: 21 [4600/8780 (52%)] Loss: 0.318304
+Train Epoch: 21 [4800/8780 (55%)] Loss: 0.360894
+Train Epoch: 21 [5000/8780 (57%)] Loss: 0.296158
+Train Epoch: 21 [5200/8780 (59%)] Loss: 0.372833
+Train Epoch: 21 [5400/8780 (62%)] Loss: 0.276518
+Train Epoch: 21 [5600/8780 (64%)] Loss: 0.351946
+Train Epoch: 21 [5800/8780 (66%)] Loss: 0.335217
+Train Epoch: 21 [6000/8780 (68%)] Loss: 0.403528
+Train Epoch: 21 [6200/8780 (71%)] Loss: 0.326985
+Train Epoch: 21 [6400/8780 (73%)] Loss: 0.301693
+Train Epoch: 21 [6600/8780 (75%)] Loss: 0.300677
+Train Epoch: 21 [6800/8780 (77%)] Loss: 0.425138
+Train Epoch: 21 [7000/8780 (80%)] Loss: 0.263475
+Train Epoch: 21 [7200/8780 (82%)] Loss: 0.301027
+Train Epoch: 21 [7400/8780 (84%)] Loss: 0.327493
+Train Epoch: 21 [7600/8780 (87%)] Loss: 0.426815
+Train Epoch: 21 [7800/8780 (89%)] Loss: 0.260574
+Train Epoch: 21 [8000/8780 (91%)] Loss: 0.382223
+Train Epoch: 21 [8200/8780 (93%)] Loss: 0.286911
+Train Epoch: 21 [8400/8780 (96%)] Loss: 0.213755
+Train Epoch: 21 [8600/8780 (98%)] Loss: 0.354573
+Skipping BeamSearch metrics for val at epoch 21 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 21 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 21 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 21 (next at epoch 30)
+    epoch          : 21
+    loss           : 0.29998445630073545
+    grad_norm      : 1.9355406063795089
+    val_loss       : 0.8655693988005321
+    val_CER_(Argmax): 0.10274791694610269
+    val_WER_(Argmax): 0.20125222605341367
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9290778841013494
+    test_CER_(Argmax): 0.10671674444877509
+    test_WER_(Argmax): 0.21172613695597917
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 22 [0/8780 (0%)] Loss: 0.390682
+Logged spectrograms: original shape torch.Size([32, 128, 1371]), augmented shape torch.Size([32, 128, 1371])
+Train Epoch: 22 [200/8780 (2%)] Loss: 0.244357
+Train Epoch: 22 [400/8780 (5%)] Loss: 0.331519
+Train Epoch: 22 [600/8780 (7%)] Loss: 0.324168
+Train Epoch: 22 [800/8780 (9%)] Loss: 0.306388
+Train Epoch: 22 [1000/8780 (11%)] Loss: 0.324311
+Train Epoch: 22 [1200/8780 (14%)] Loss: 0.268895
+Train Epoch: 22 [1400/8780 (16%)] Loss: 0.284614
+Train Epoch: 22 [1600/8780 (18%)] Loss: 0.336185
+Train Epoch: 22 [1800/8780 (21%)] Loss: 0.230676
+Train Epoch: 22 [2000/8780 (23%)] Loss: 0.334832
+Train Epoch: 22 [2200/8780 (25%)] Loss: 0.285364
+Train Epoch: 22 [2400/8780 (27%)] Loss: 0.342938
+Train Epoch: 22 [2600/8780 (30%)] Loss: 0.412354
+Train Epoch: 22 [2800/8780 (32%)] Loss: 0.239950
+Train Epoch: 22 [3000/8780 (34%)] Loss: 0.287146
+Train Epoch: 22 [3200/8780 (36%)] Loss: 0.257498
+Train Epoch: 22 [3400/8780 (39%)] Loss: 0.296058
+
+train: 100%|███████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:38<00:00,  4.11it/s]
+Train Epoch: 22 [3800/8780 (43%)] Loss: 0.243787
+Train Epoch: 22 [4000/8780 (46%)] Loss: 0.316663
+Train Epoch: 22 [4200/8780 (48%)] Loss: 0.320322
+Train Epoch: 22 [4400/8780 (50%)] Loss: 0.312268
+Train Epoch: 22 [4600/8780 (52%)] Loss: 0.315275
+Train Epoch: 22 [4800/8780 (55%)] Loss: 0.326299
+Train Epoch: 22 [5000/8780 (57%)] Loss: 0.317202
+Train Epoch: 22 [5200/8780 (59%)] Loss: 0.333274
+Train Epoch: 22 [5400/8780 (62%)] Loss: 0.339314
+Train Epoch: 22 [5600/8780 (64%)] Loss: 0.259303
+Train Epoch: 22 [5800/8780 (66%)] Loss: 0.291192
+Train Epoch: 22 [6000/8780 (68%)] Loss: 0.255612
+Train Epoch: 22 [6200/8780 (71%)] Loss: 0.371205
+Train Epoch: 22 [6400/8780 (73%)] Loss: 0.233451
+Train Epoch: 22 [6600/8780 (75%)] Loss: 0.354537
+Train Epoch: 22 [6800/8780 (77%)] Loss: 0.238625
+Train Epoch: 22 [7000/8780 (80%)] Loss: 0.227140
+Train Epoch: 22 [7200/8780 (82%)] Loss: 0.437564
+Train Epoch: 22 [7400/8780 (84%)] Loss: 0.273726
+Train Epoch: 22 [7600/8780 (87%)] Loss: 0.349419
+Train Epoch: 22 [7800/8780 (89%)] Loss: 0.334476
+Train Epoch: 22 [8000/8780 (91%)] Loss: 0.257649
+Train Epoch: 22 [8200/8780 (93%)] Loss: 0.324888
+Train Epoch: 22 [8400/8780 (96%)] Loss: 0.309418
+Train Epoch: 22 [8600/8780 (98%)] Loss: 0.289542
+Skipping BeamSearch metrics for val at epoch 22 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 22 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 22 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 22 (next at epoch 30)
+    epoch          : 22
+    loss           : 0.28522454530000685
+    grad_norm      : 2.124242416918278
+    val_loss       : 0.8557127734025319
+    val_CER_(Argmax): 0.09978991891498269
+    val_WER_(Argmax): 0.19847081578803213
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9224788650222446
+    test_CER_(Argmax): 0.10532810404487059
+    test_WER_(Argmax): 0.21259804261418355
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 23 [0/8780 (0%)] Loss: 0.246530
+Logged spectrograms: original shape torch.Size([32, 128, 1334]), augmented shape torch.Size([32, 128, 1334])
+Train Epoch: 23 [200/8780 (2%)] Loss: 0.265134
+Train Epoch: 23 [400/8780 (5%)] Loss: 0.270957
+Train Epoch: 23 [600/8780 (7%)] Loss: 0.326165
+Train Epoch: 23 [800/8780 (9%)] Loss: 0.278368
+Train Epoch: 23 [1000/8780 (11%)] Loss: 0.320909
+Train Epoch: 23 [1200/8780 (14%)] Loss: 0.291644
+Train Epoch: 23 [1400/8780 (16%)] Loss: 0.243279
+Train Epoch: 23 [1600/8780 (18%)] Loss: 0.290617
+Train Epoch: 23 [1800/8780 (21%)] Loss: 0.297821
+Train Epoch: 23 [2000/8780 (23%)] Loss: 0.364624
+Train Epoch: 23 [2200/8780 (25%)] Loss: 0.291864
+Train Epoch: 23 [2400/8780 (27%)] Loss: 0.330064
+Train Epoch: 23 [2600/8780 (30%)] Loss: 0.369777
+Train Epoch: 23 [2800/8780 (32%)] Loss: 0.288274
+Train Epoch: 23 [3000/8780 (34%)] Loss: 0.303954
+Train Epoch: 23 [3200/8780 (36%)] Loss: 0.240452
+Train Epoch: 23 [3400/8780 (39%)] Loss: 0.273706
+Train Epoch: 23 [3600/8780 (41%)] Loss: 0.278210
+Train Epoch: 23 [3800/8780 (43%)] Loss: 0.279373
+Train Epoch: 23 [4000/8780 (46%)] Loss: 0.282858
+Train Epoch: 23 [4200/8780 (48%)] Loss: 0.313788
+Train Epoch: 23 [4400/8780 (50%)] Loss: 0.309520
+Train Epoch: 23 [4600/8780 (52%)] Loss: 0.311403
+Train Epoch: 23 [4800/8780 (55%)] Loss: 0.270939
+Train Epoch: 23 [5000/8780 (57%)] Loss: 0.241653
+Train Epoch: 23 [5200/8780 (59%)] Loss: 0.305196
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.07it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.96it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:41<00:00,  4.10it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.94it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:19<00:00,  4.79it/s]
+train:  32%|████████████████████████████████████████████████████████████▌                                                                                                                                | 2816/8780 [11:26<24:18,  4.09it/s]
+Train Epoch: 23 [5400/8780 (62%)] Loss: 0.281331
+Train Epoch: 23 [5600/8780 (64%)] Loss: 0.232834
+Train Epoch: 23 [5800/8780 (66%)] Loss: 0.275658
+Train Epoch: 23 [6000/8780 (68%)] Loss: 0.250587
+Train Epoch: 23 [6200/8780 (71%)] Loss: 0.291693
+Train Epoch: 23 [6400/8780 (73%)] Loss: 0.233000
+Train Epoch: 23 [6600/8780 (75%)] Loss: 0.318743
+Train Epoch: 23 [6800/8780 (77%)] Loss: 0.335011
+
+train:  94%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▌          | 8296/8780 [33:43<01:55,  4.19it/s]
+Train Epoch: 23 [7200/8780 (82%)] Loss: 0.377545
+Train Epoch: 23 [7400/8780 (84%)] Loss: 0.227915
+Train Epoch: 23 [7600/8780 (87%)] Loss: 0.339847
+Train Epoch: 23 [7800/8780 (89%)] Loss: 0.242800
+Train Epoch: 23 [8000/8780 (91%)] Loss: 0.214883
+Train Epoch: 23 [8200/8780 (93%)] Loss: 0.390379
+Train Epoch: 23 [8400/8780 (96%)] Loss: 0.286572
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:41<00:00,  4.10it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.89it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.40it/s]
+train:  36%|████████████████████████████████████████████████████████████████████▏                                                                                                                        | 3165/8780 [12:51<23:19,  4.01it/s]
+Skipping BeamSearch metrics for val at epoch 23 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 23 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 23 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 23 (next at epoch 30)
+    epoch          : 23
+    loss           : 0.2778631041944027
+    grad_norm      : 2.019309445917606
+    val_loss       : 0.8519035657246907
+    val_CER_(Argmax): 0.10068399493387399
+    val_WER_(Argmax): 0.1995273874656873
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9142298348571943
+    test_CER_(Argmax): 0.1055428443119922
+    test_WER_(Argmax): 0.21245408957692596
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Train Epoch: 24 [0/8780 (0%)] Loss: 0.392229
+Logged spectrograms: original shape torch.Size([32, 128, 1308]), augmented shape torch.Size([32, 128, 1308])
+Train Epoch: 24 [200/8780 (2%)] Loss: 0.304282
+Train Epoch: 24 [400/8780 (5%)] Loss: 0.278263
+Train Epoch: 24 [600/8780 (7%)] Loss: 0.270048
+Train Epoch: 24 [800/8780 (9%)] Loss: 0.251301
+Train Epoch: 24 [1000/8780 (11%)] Loss: 0.235598
+Train Epoch: 24 [1200/8780 (14%)] Loss: 0.302984
+Train Epoch: 24 [1400/8780 (16%)] Loss: 0.204591
+Train Epoch: 24 [1600/8780 (18%)] Loss: 0.296615
+Train Epoch: 24 [1800/8780 (21%)] Loss: 0.253104
+Train Epoch: 24 [2000/8780 (23%)] Loss: 0.352860
+Train Epoch: 24 [2200/8780 (25%)] Loss: 0.326358
+Train Epoch: 24 [2400/8780 (27%)] Loss: 0.294610
+Train Epoch: 24 [2600/8780 (30%)] Loss: 0.272314
+Train Epoch: 24 [2800/8780 (32%)] Loss: 0.298190
+Train Epoch: 24 [3000/8780 (34%)] Loss: 0.175091
+Train Epoch: 24 [3200/8780 (36%)] Loss: 0.200900
+Train Epoch: 24 [3400/8780 (39%)] Loss: 0.230095
+Train Epoch: 24 [3600/8780 (41%)] Loss: 0.238247
+Train Epoch: 24 [3800/8780 (43%)] Loss: 0.289164
+Train Epoch: 24 [4000/8780 (46%)] Loss: 0.303725
+Train Epoch: 24 [4200/8780 (48%)] Loss: 0.293064
+Train Epoch: 24 [4400/8780 (50%)] Loss: 0.264360
+Train Epoch: 24 [4600/8780 (52%)] Loss: 0.193697
+Train Epoch: 24 [4800/8780 (55%)] Loss: 0.348056
+Train Epoch: 24 [5000/8780 (57%)] Loss: 0.356785
+Train Epoch: 24 [5200/8780 (59%)] Loss: 0.229830
+Train Epoch: 24 [5400/8780 (62%)] Loss: 0.368257
+Train Epoch: 24 [5600/8780 (64%)] Loss: 0.250111
+Train Epoch: 24 [5800/8780 (66%)] Loss: 0.260657
+Train Epoch: 24 [6000/8780 (68%)] Loss: 0.314628
+Train Epoch: 24 [6200/8780 (71%)] Loss: 0.291464
+Train Epoch: 24 [6400/8780 (73%)] Loss: 0.384313
+Train Epoch: 24 [6600/8780 (75%)] Loss: 0.276803
+Train Epoch: 24 [6800/8780 (77%)] Loss: 0.300639
+Train Epoch: 24 [7000/8780 (80%)] Loss: 0.276135
+Train Epoch: 24 [7200/8780 (82%)] Loss: 0.216887
+Train Epoch: 24 [7400/8780 (84%)] Loss: 0.255045
+Train Epoch: 24 [7600/8780 (87%)] Loss: 0.295105
+Train Epoch: 24 [7800/8780 (89%)] Loss: 0.335407
+Train Epoch: 24 [8000/8780 (91%)] Loss: 0.188116
+Train Epoch: 24 [8200/8780 (93%)] Loss: 0.294348
+Train Epoch: 24 [8400/8780 (96%)] Loss: 0.286851
+Train Epoch: 24 [8600/8780 (98%)] Loss: 0.265269
+Skipping BeamSearch metrics for val at epoch 24 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 24 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 24 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 24 (next at epoch 30)
+    epoch          : 24
+    loss           : 0.25989112719893454
+    grad_norm      : 1.8425136244297027
+    val_loss       : 0.839299017853207
+    val_CER_(Argmax): 0.09729691734729772
+    val_WER_(Argmax): 0.19468227699866567
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9033994661725085
+    test_CER_(Argmax): 0.10302749912016981
+    test_WER_(Argmax): 0.20866318922887742
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 25 [0/8780 (0%)] Loss: 0.268504
+Logged spectrograms: original shape torch.Size([32, 128, 1359]), augmented shape torch.Size([32, 128, 1359])
+Train Epoch: 25 [200/8780 (2%)] Loss: 0.237176
+Train Epoch: 25 [400/8780 (5%)] Loss: 0.250958
+Train Epoch: 25 [600/8780 (7%)] Loss: 0.204097
+Train Epoch: 25 [800/8780 (9%)] Loss: 0.257559
+Train Epoch: 25 [1000/8780 (11%)] Loss: 0.304789
+Train Epoch: 25 [1200/8780 (14%)] Loss: 0.292715
+Train Epoch: 25 [1400/8780 (16%)] Loss: 0.294856
+Train Epoch: 25 [1600/8780 (18%)] Loss: 0.299766
+Train Epoch: 25 [1800/8780 (21%)] Loss: 0.263388
+Train Epoch: 25 [2000/8780 (23%)] Loss: 0.308039
+Train Epoch: 25 [2200/8780 (25%)] Loss: 0.296704
+Train Epoch: 25 [2400/8780 (27%)] Loss: 0.343381
+Train Epoch: 25 [2600/8780 (30%)] Loss: 0.343264
+Train Epoch: 25 [2800/8780 (32%)] Loss: 0.245957
+Train Epoch: 25 [3000/8780 (34%)] Loss: 0.211486
+Train Epoch: 25 [3200/8780 (36%)] Loss: 0.281385
+Train Epoch: 25 [3400/8780 (39%)] Loss: 0.208566
+Train Epoch: 25 [3600/8780 (41%)] Loss: 0.266157
+Train Epoch: 25 [3800/8780 (43%)] Loss: 0.324781
+Train Epoch: 25 [4000/8780 (46%)] Loss: 0.223656
+Train Epoch: 25 [4200/8780 (48%)] Loss: 0.363896
+Train Epoch: 25 [4400/8780 (50%)] Loss: 0.234712
+Train Epoch: 25 [4600/8780 (52%)] Loss: 0.236592
+Train Epoch: 25 [4800/8780 (55%)] Loss: 0.306483
+Train Epoch: 25 [5000/8780 (57%)] Loss: 0.394380
+Train Epoch: 25 [5200/8780 (59%)] Loss: 0.362315
+Train Epoch: 25 [5400/8780 (62%)] Loss: 0.206138
+Train Epoch: 25 [5600/8780 (64%)] Loss: 0.271033
+Train Epoch: 25 [5800/8780 (66%)] Loss: 0.317934
+Train Epoch: 25 [6000/8780 (68%)] Loss: 0.360334
+Train Epoch: 25 [6200/8780 (71%)] Loss: 0.262643
+Train Epoch: 25 [6400/8780 (73%)] Loss: 0.345400
+Train Epoch: 25 [6600/8780 (75%)] Loss: 0.248822
+Train Epoch: 25 [6800/8780 (77%)] Loss: 0.276434
+Train Epoch: 25 [7000/8780 (80%)] Loss: 0.279006
+Train Epoch: 25 [7200/8780 (82%)] Loss: 0.279559
+Train Epoch: 25 [7400/8780 (84%)] Loss: 0.275461
+Train Epoch: 25 [7600/8780 (87%)] Loss: 0.330023
+Train Epoch: 25 [7800/8780 (89%)] Loss: 0.211677
+Train Epoch: 25 [8000/8780 (91%)] Loss: 0.272248
+Train Epoch: 25 [8200/8780 (93%)] Loss: 0.273754
+Train Epoch: 25 [8400/8780 (96%)] Loss: 0.242849
+Train Epoch: 25 [8600/8780 (98%)] Loss: 0.267968
+Skipping BeamSearch metrics for val at epoch 25 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 25 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 25 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 25 (next at epoch 30)
+    epoch          : 25
+    loss           : 0.2549424150586128
+    grad_norm      : 1.931339637041092
+    val_loss       : 0.8386538657877181
+    val_CER_(Argmax): 0.0958670469699161
+    val_WER_(Argmax): 0.19352477207749683
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9022002385362334
+    test_CER_(Argmax): 0.10267744406195932
+    test_WER_(Argmax): 0.20668273133348009
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 26 [0/8780 (0%)] Loss: 0.241210
+Logged spectrograms: original shape torch.Size([32, 128, 1326]), augmented shape torch.Size([32, 128, 1326])
+Train Epoch: 26 [200/8780 (2%)] Loss: 0.355459
+Train Epoch: 26 [400/8780 (5%)] Loss: 0.201734
+Train Epoch: 26 [600/8780 (7%)] Loss: 0.273042
+Train Epoch: 26 [800/8780 (9%)] Loss: 0.300415
+Train Epoch: 26 [1000/8780 (11%)] Loss: 0.237036
+Train Epoch: 26 [1200/8780 (14%)] Loss: 0.239713
+
+train:  98%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉   | 8637/8780 [35:06<00:35,  4.08it/s]
+Train Epoch: 26 [1600/8780 (18%)] Loss: 0.252095
+Train Epoch: 26 [1800/8780 (21%)] Loss: 0.251638
+Train Epoch: 26 [2000/8780 (23%)] Loss: 0.221676
+Train Epoch: 26 [2200/8780 (25%)] Loss: 0.256558
+Train Epoch: 26 [2400/8780 (27%)] Loss: 0.177263
+Train Epoch: 26 [2600/8780 (30%)] Loss: 0.236416
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:40<00:00,  4.10it/s]
+Train Epoch: 26 [3000/8780 (34%)] Loss: 0.386341
+Train Epoch: 26 [3200/8780 (36%)] Loss: 0.234501
+Train Epoch: 26 [3400/8780 (39%)] Loss: 0.278379
+Train Epoch: 26 [3600/8780 (41%)] Loss: 0.293974
+Train Epoch: 26 [3800/8780 (43%)] Loss: 0.254092
+Train Epoch: 26 [4000/8780 (46%)] Loss: 0.219377
+Train Epoch: 26 [4200/8780 (48%)] Loss: 0.278919
+Train Epoch: 26 [4400/8780 (50%)] Loss: 0.257463
+Train Epoch: 26 [4600/8780 (52%)] Loss: 0.316503
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.08it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  4.93it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:40<00:00,  4.10it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.14it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.34it/s]
+train:  19%|███████████████████████████████████▋                                                                                                                                                         | 1658/8780 [06:44<29:07,  4.08it/s]
+Train Epoch: 26 [4800/8780 (55%)] Loss: 0.164839
+Train Epoch: 26 [5000/8780 (57%)] Loss: 0.226174
+Train Epoch: 26 [5200/8780 (59%)] Loss: 0.266199
+Train Epoch: 26 [5400/8780 (62%)] Loss: 0.281388
+Train Epoch: 26 [5600/8780 (64%)] Loss: 0.215901
+Train Epoch: 26 [5800/8780 (66%)] Loss: 0.273098
+Train Epoch: 26 [6000/8780 (68%)] Loss: 0.289459
+Train Epoch: 26 [6200/8780 (71%)] Loss: 0.333632
+
+train:  82%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                                 | 7237/8780 [29:23<06:21,  4.04it/s]
+Train Epoch: 26 [6600/8780 (75%)] Loss: 0.294555
+Train Epoch: 26 [6800/8780 (77%)] Loss: 0.257712
+Train Epoch: 26 [7000/8780 (80%)] Loss: 0.297995
+Train Epoch: 26 [7200/8780 (82%)] Loss: 0.330653
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:41<00:00,  4.10it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:19<00:00,  4.62it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.02it/s]
+train:  23%|███████████████████████████████████████████▎                                                                                                                                                 | 2012/8780 [08:11<27:12,  4.15it/s]
+Train Epoch: 26 [7600/8780 (87%)] Loss: 0.204760
+Train Epoch: 26 [7800/8780 (89%)] Loss: 0.204284
+Train Epoch: 26 [8000/8780 (91%)] Loss: 0.355969
+Train Epoch: 26 [8200/8780 (93%)] Loss: 0.228807
+Train Epoch: 26 [8400/8780 (96%)] Loss: 0.249397
+Train Epoch: 26 [8600/8780 (98%)] Loss: 0.194358
+Skipping BeamSearch metrics for val at epoch 26 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 26 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 26 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 26 (next at epoch 30)
+    epoch          : 26
+    loss           : 0.24946609422564506
+    grad_norm      : 1.935797759592533
+    val_loss       : 0.8475913617346021
+    val_CER_(Argmax): 0.09682484095567272
+    val_WER_(Argmax): 0.1928875760725022
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9039173365935035
+    test_CER_(Argmax): 0.10151350178895259
+    test_WER_(Argmax): 0.2045129185210181
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 27 [0/8780 (0%)] Loss: 0.237444
+Logged spectrograms: original shape torch.Size([32, 128, 1337]), augmented shape torch.Size([32, 128, 1337])
+Train Epoch: 27 [200/8780 (2%)] Loss: 0.227260
+Train Epoch: 27 [400/8780 (5%)] Loss: 0.189322
+Train Epoch: 27 [600/8780 (7%)] Loss: 0.244585
+Train Epoch: 27 [800/8780 (9%)] Loss: 0.217970
+Train Epoch: 27 [1000/8780 (11%)] Loss: 0.202817
+Train Epoch: 27 [1200/8780 (14%)] Loss: 0.215313
+Train Epoch: 27 [1400/8780 (16%)] Loss: 0.308297
+Train Epoch: 27 [1600/8780 (18%)] Loss: 0.274760
+Train Epoch: 27 [1800/8780 (21%)] Loss: 0.211828
+Train Epoch: 27 [2000/8780 (23%)] Loss: 0.267726
+Train Epoch: 27 [2200/8780 (25%)] Loss: 0.239904
+Train Epoch: 27 [2400/8780 (27%)] Loss: 0.250033
+Train Epoch: 27 [2600/8780 (30%)] Loss: 0.348204
+Train Epoch: 27 [2800/8780 (32%)] Loss: 0.303733
+Train Epoch: 27 [3000/8780 (34%)] Loss: 0.245483
+Train Epoch: 27 [3200/8780 (36%)] Loss: 0.271594
+Train Epoch: 27 [3400/8780 (39%)] Loss: 0.221406
+Train Epoch: 27 [3600/8780 (41%)] Loss: 0.344741
+Train Epoch: 27 [3800/8780 (43%)] Loss: 0.242344
+Train Epoch: 27 [4000/8780 (46%)] Loss: 0.230833
+Train Epoch: 27 [4200/8780 (48%)] Loss: 0.295061
+Train Epoch: 27 [4400/8780 (50%)] Loss: 0.288962
+Train Epoch: 27 [4600/8780 (52%)] Loss: 0.261398
+Train Epoch: 27 [4800/8780 (55%)] Loss: 0.257090
+Train Epoch: 27 [5000/8780 (57%)] Loss: 0.252001
+Train Epoch: 27 [5200/8780 (59%)] Loss: 0.229393
+Train Epoch: 27 [5400/8780 (62%)] Loss: 0.246988
+Train Epoch: 27 [5600/8780 (64%)] Loss: 0.352714
+Train Epoch: 27 [5800/8780 (66%)] Loss: 0.170379
+Train Epoch: 27 [6000/8780 (68%)] Loss: 0.310051
+Train Epoch: 27 [6200/8780 (71%)] Loss: 0.239573
+Train Epoch: 27 [6400/8780 (73%)] Loss: 0.330858
+Train Epoch: 27 [6600/8780 (75%)] Loss: 0.237453
+Train Epoch: 27 [6800/8780 (77%)] Loss: 0.378855
+Train Epoch: 27 [7000/8780 (80%)] Loss: 0.215953
+Train Epoch: 27 [7200/8780 (82%)] Loss: 0.289633
+Train Epoch: 27 [7400/8780 (84%)] Loss: 0.254033
+Train Epoch: 27 [7600/8780 (87%)] Loss: 0.235788
+Train Epoch: 27 [7800/8780 (89%)] Loss: 0.265904
+Train Epoch: 27 [8000/8780 (91%)] Loss: 0.291414
+Train Epoch: 27 [8200/8780 (93%)] Loss: 0.289645
+Train Epoch: 27 [8400/8780 (96%)] Loss: 0.222724
+Train Epoch: 27 [8600/8780 (98%)] Loss: 0.192198
+Skipping BeamSearch metrics for val at epoch 27 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 27 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 27 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 27 (next at epoch 30)
+    epoch          : 27
+    loss           : 0.23560113430023194
+    grad_norm      : 1.8028699347376824
+    val_loss       : 0.8397611773676342
+    val_CER_(Argmax): 0.09548691647250489
+    val_WER_(Argmax): 0.1895348063811419
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.8933212410496629
+    test_CER_(Argmax): 0.10075976241828977
+    test_WER_(Argmax): 0.20477984560459994
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 28 [0/8780 (0%)] Loss: 0.155679
+Logged spectrograms: original shape torch.Size([32, 128, 1322]), augmented shape torch.Size([32, 128, 1322])
+Train Epoch: 28 [200/8780 (2%)] Loss: 0.305382
+Train Epoch: 28 [400/8780 (5%)] Loss: 0.243861
+Train Epoch: 28 [600/8780 (7%)] Loss: 0.197055
+Train Epoch: 28 [800/8780 (9%)] Loss: 0.227394
+Train Epoch: 28 [1000/8780 (11%)] Loss: 0.208177
+Train Epoch: 28 [1200/8780 (14%)] Loss: 0.196404
+Train Epoch: 28 [1400/8780 (16%)] Loss: 0.192996
+Train Epoch: 28 [1600/8780 (18%)] Loss: 0.284161
+Train Epoch: 28 [1800/8780 (21%)] Loss: 0.239190
+Train Epoch: 28 [2000/8780 (23%)] Loss: 0.215627
+Train Epoch: 28 [2200/8780 (25%)] Loss: 0.221739
+Train Epoch: 28 [2400/8780 (27%)] Loss: 0.256445
+Train Epoch: 28 [2600/8780 (30%)] Loss: 0.272709
+Train Epoch: 28 [2800/8780 (32%)] Loss: 0.265630
+Train Epoch: 28 [3000/8780 (34%)] Loss: 0.215476
+Train Epoch: 28 [3200/8780 (36%)] Loss: 0.202720
+Train Epoch: 28 [3400/8780 (39%)] Loss: 0.201137
+Train Epoch: 28 [3600/8780 (41%)] Loss: 0.182550
+Train Epoch: 28 [3800/8780 (43%)] Loss: 0.274177
+Train Epoch: 28 [4000/8780 (46%)] Loss: 0.240557
+Train Epoch: 28 [4200/8780 (48%)] Loss: 0.151908
+Train Epoch: 28 [4400/8780 (50%)] Loss: 0.286590
+Train Epoch: 28 [4600/8780 (52%)] Loss: 0.224649
+Train Epoch: 28 [4800/8780 (55%)] Loss: 0.222077
+Train Epoch: 28 [5000/8780 (57%)] Loss: 0.223898
+Train Epoch: 28 [5200/8780 (59%)] Loss: 0.255303
+Train Epoch: 28 [5400/8780 (62%)] Loss: 0.277748
+Train Epoch: 28 [5600/8780 (64%)] Loss: 0.259315
+Train Epoch: 28 [5800/8780 (66%)] Loss: 0.237945
+Train Epoch: 28 [6000/8780 (68%)] Loss: 0.177704
+Train Epoch: 28 [6200/8780 (71%)] Loss: 0.266753
+Train Epoch: 28 [6400/8780 (73%)] Loss: 0.286169
+Train Epoch: 28 [6600/8780 (75%)] Loss: 0.218575
+Train Epoch: 28 [6800/8780 (77%)] Loss: 0.240621
+Train Epoch: 28 [7000/8780 (80%)] Loss: 0.223793
+Train Epoch: 28 [7200/8780 (82%)] Loss: 0.260731
+Train Epoch: 28 [7400/8780 (84%)] Loss: 0.262060
+Train Epoch: 28 [7600/8780 (87%)] Loss: 0.264213
+Train Epoch: 28 [7800/8780 (89%)] Loss: 0.262320
+Train Epoch: 28 [8000/8780 (91%)] Loss: 0.280124
+Train Epoch: 28 [8200/8780 (93%)] Loss: 0.267149
+Train Epoch: 28 [8400/8780 (96%)] Loss: 0.220660
+Train Epoch: 28 [8600/8780 (98%)] Loss: 0.191305
+Skipping BeamSearch metrics for val at epoch 28 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 28 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 28 (next at epoch 30)
+
+train:  84%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋                             | 7416/8780 [30:08<05:31,  4.11it/s]
+Skipping predictions logging for test at epoch 28 (next at epoch 30)
+    epoch          : 28
+    loss           : 0.2300215071812272
+    grad_norm      : 1.8414601305127143
+    val_loss       : 0.819117456012302
+    val_CER_(Argmax): 0.09401849865204216
+    val_WER_(Argmax): 0.18739204798100698
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.8832432462469392
+    test_CER_(Argmax): 0.09852633832189338
+    test_WER_(Argmax): 0.19951572658417155
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 29 [0/8780 (0%)] Loss: 0.204729
+Logged spectrograms: original shape torch.Size([32, 128, 1357]), augmented shape torch.Size([32, 128, 1357])
+Train Epoch: 29 [200/8780 (2%)] Loss: 0.225741
+Train Epoch: 29 [400/8780 (5%)] Loss: 0.316660
+Train Epoch: 29 [600/8780 (7%)] Loss: 0.231612
+Train Epoch: 29 [800/8780 (9%)] Loss: 0.240335
+Train Epoch: 29 [1000/8780 (11%)] Loss: 0.262405
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:42<00:00,  4.10it/s]
+Train Epoch: 29 [1400/8780 (16%)] Loss: 0.224967
+Train Epoch: 29 [1600/8780 (18%)] Loss: 0.186931
+Train Epoch: 29 [1800/8780 (21%)] Loss: 0.236819
+Train Epoch: 29 [2000/8780 (23%)] Loss: 0.231141
+Train Epoch: 29 [2200/8780 (25%)] Loss: 0.266911
+Train Epoch: 29 [2400/8780 (27%)] Loss: 0.279190
+Train Epoch: 29 [2600/8780 (30%)] Loss: 0.183133
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.17it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.10it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:41<00:00,  4.10it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:18<00:00,  4.90it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:17<00:00,  5.33it/s]
+train:   9%|█████████████████▎                                                                                                                                                                            | 802/8780 [03:15<32:14,  4.12it/s]
+Train Epoch: 29 [2800/8780 (32%)] Loss: 0.225353
+Train Epoch: 29 [3000/8780 (34%)] Loss: 0.216860
+Train Epoch: 29 [3200/8780 (36%)] Loss: 0.218497
+Train Epoch: 29 [3400/8780 (39%)] Loss: 0.218826
+Train Epoch: 29 [3600/8780 (41%)] Loss: 0.226538
+
+train:  55%|███████████████████████████████████████████████████████████████████████████████████████████████████████▎                                                                                     | 4800/8780 [19:31<16:08,  4.11it/s]
+Train Epoch: 29 [4000/8780 (46%)] Loss: 0.258296
+Train Epoch: 29 [4200/8780 (48%)] Loss: 0.350888
+Train Epoch: 29 [4400/8780 (50%)] Loss: 0.219968
+Train Epoch: 29 [4600/8780 (52%)] Loss: 0.273584
+Train Epoch: 29 [4800/8780 (55%)] Loss: 0.226374
+Train Epoch: 29 [5000/8780 (57%)] Loss: 0.172090
+Train Epoch: 29 [5200/8780 (59%)] Loss: 0.229604
+Train Epoch: 29 [5400/8780 (62%)] Loss: 0.224159
+Train Epoch: 29 [5600/8780 (64%)] Loss: 0.229841
+Train Epoch: 29 [5800/8780 (66%)] Loss: 0.220242
+Train Epoch: 29 [6000/8780 (68%)] Loss: 0.272408
+Train Epoch: 29 [6200/8780 (71%)] Loss: 0.210273
+Train Epoch: 29 [6400/8780 (73%)] Loss: 0.141160
+Train Epoch: 29 [6600/8780 (75%)] Loss: 0.172414
+Train Epoch: 29 [6800/8780 (77%)] Loss: 0.238322
+Train Epoch: 29 [7000/8780 (80%)] Loss: 0.275186
+Train Epoch: 29 [7200/8780 (82%)] Loss: 0.227036
+Train Epoch: 29 [7400/8780 (84%)] Loss: 0.272555
+Train Epoch: 29 [7600/8780 (87%)] Loss: 0.231756
+Train Epoch: 29 [7800/8780 (89%)] Loss: 0.245779
+Train Epoch: 29 [8000/8780 (91%)] Loss: 0.214716
+Train Epoch: 29 [8200/8780 (93%)] Loss: 0.137586
+Train Epoch: 29 [8400/8780 (96%)] Loss: 0.242565
+Train Epoch: 29 [8600/8780 (98%)] Loss: 0.229000
+Skipping BeamSearch metrics for val at epoch 29 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Skipping predictions logging for val at epoch 29 (next at epoch 30)
+Skipping BeamSearch metrics for test at epoch 29 (next at epoch 30)
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Skipping predictions logging for test at epoch 29 (next at epoch 30)
+    epoch          : 29
+    loss           : 0.22297117426991464
+    grad_norm      : 1.8192258137464523
+    val_loss       : 0.8343577560451295
+    val_CER_(Argmax): 0.09251928342152461
+    val_WER_(Argmax): 0.18584590243339258
+    val_CER_(BeamSearch): 0
+    val_WER_(BeamSearch): 0
+    test_loss      : 0.9080210418804832
+    test_CER_(Argmax): 0.09835575680753253
+    test_WER_(Argmax): 0.20064983337295403
+    test_CER_(BeamSearch): 0
+    test_WER_(BeamSearch): 0
+Saving current best: model_best.pth ...
+Train Epoch: 30 [0/8780 (0%)] Loss: 0.211237
+Logged spectrograms: original shape torch.Size([32, 128, 1244]), augmented shape torch.Size([32, 128, 1244])
+Train Epoch: 30 [200/8780 (2%)] Loss: 0.329926
+Train Epoch: 30 [400/8780 (5%)] Loss: 0.210828
+Train Epoch: 30 [600/8780 (7%)] Loss: 0.244173
+Train Epoch: 30 [800/8780 (9%)] Loss: 0.204968
+Train Epoch: 30 [1000/8780 (11%)] Loss: 0.318784
+Train Epoch: 30 [1200/8780 (14%)] Loss: 0.205189
+Train Epoch: 30 [1400/8780 (16%)] Loss: 0.171506
+Train Epoch: 30 [1600/8780 (18%)] Loss: 0.251142
+Train Epoch: 30 [1800/8780 (21%)] Loss: 0.318309
+Train Epoch: 30 [2000/8780 (23%)] Loss: 0.191317
+Train Epoch: 30 [2200/8780 (25%)] Loss: 0.194269
+Train Epoch: 30 [2400/8780 (27%)] Loss: 0.233940
+Train Epoch: 30 [2600/8780 (30%)] Loss: 0.240068
+Train Epoch: 30 [2800/8780 (32%)] Loss: 0.198749
+Train Epoch: 30 [3000/8780 (34%)] Loss: 0.190028
+Train Epoch: 30 [3200/8780 (36%)] Loss: 0.207750
+Train Epoch: 30 [3400/8780 (39%)] Loss: 0.190631
+Train Epoch: 30 [3600/8780 (41%)] Loss: 0.248674
+Train Epoch: 30 [3800/8780 (43%)] Loss: 0.173152
+Train Epoch: 30 [4000/8780 (46%)] Loss: 0.234594
+Train Epoch: 30 [4200/8780 (48%)] Loss: 0.248184
+Train Epoch: 30 [4400/8780 (50%)] Loss: 0.263536
+Train Epoch: 30 [4600/8780 (52%)] Loss: 0.260654
+Train Epoch: 30 [4800/8780 (55%)] Loss: 0.161997
+Train Epoch: 30 [5000/8780 (57%)] Loss: 0.343451
+Train Epoch: 30 [5200/8780 (59%)] Loss: 0.144220
+Train Epoch: 30 [5400/8780 (62%)] Loss: 0.194107
+Train Epoch: 30 [5600/8780 (64%)] Loss: 0.204301
+Train Epoch: 30 [5800/8780 (66%)] Loss: 0.227878
+Train Epoch: 30 [6000/8780 (68%)] Loss: 0.208062
+Train Epoch: 30 [6200/8780 (71%)] Loss: 0.205819
+Train Epoch: 30 [6400/8780 (73%)] Loss: 0.239751
+Train Epoch: 30 [6600/8780 (75%)] Loss: 0.229107
+Train Epoch: 30 [6800/8780 (77%)] Loss: 0.190866
+Train Epoch: 30 [7000/8780 (80%)] Loss: 0.251266
+Train Epoch: 30 [7200/8780 (82%)] Loss: 0.217566
+Train Epoch: 30 [7400/8780 (84%)] Loss: 0.286254
+Train Epoch: 30 [7600/8780 (87%)] Loss: 0.173603
+Train Epoch: 30 [7800/8780 (89%)] Loss: 0.219705
+Train Epoch: 30 [8000/8780 (91%)] Loss: 0.216273
+Train Epoch: 30 [8200/8780 (93%)] Loss: 0.157591
+Train Epoch: 30 [8400/8780 (96%)] Loss: 0.206989
+
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:43<00:00,  4.10it/s]
+================================================================================
+[TRAIN] Epoch 30: Logged 10 predictions (sampled from 1408 total) | Avg WER: 10.87% | Avg CER: 5.58%
+Prediction Examples for TRAIN (Epoch 30):
+Example 1:
+  Audio:       4148-134149-0026.flac
+  Target:      'see said the professor pointing out a hole in the middle of the bulls eye his imperial fatness had only one shot at it and he went in just here bruno carefully examined the hole couldnt go in there he whispered to me'
+  Prediction:  'see said the professor pointing out a hole in the middle of the bull eye his imperial fatness had only one shot at it and he went in just here bruno carefully examined the whole couldnt go and there he whispered to me'
+  WER: 6.98% | CER: 1.85%
+Example 2:
+  Audio:       3109-144137-0076.flac
+  Target:      'also to while away the hours he made new and more detailed lists of the souls which he had bought'
+  Prediction:  'also to one away the hours he made new and more detailed list of the souls which he had bought'
+  WER: 10.00% | CER: 5.15%
+Example 3:
+  Audio:       5393-19218-0036.flac
+  Target:      'gayety roars sarcasm flames forth joviality is flaunted like a red flag two jades there drag farce blossomed forth into an apotheosis it is the triumphal car of laughter a laughter that is too cynical to be frank'
+  Prediction:  'gaty roars sarcasm flames forth jovialities is flntted like a red flag too jades there drag far blossomed forth in an apotheosis it is the triumphal car of laughter a laughter but is too cynical to be fra'
+  WER: 21.05% | CER: 8.49%
+--
+================================================================================
+Logged spectrograms: original shape torch.Size([32, 128, 150]), augmented shape torch.Size([32, 128, 150])
+Logging predictions for val at epoch 30
+================================================================================
+[VAL] Epoch 30: Logged 10 predictions (sampled from 2864 total) | Avg WER: 18.80% | Avg CER: 9.29%
+Prediction Examples for VAL (Epoch 30):
+Example 1:
+  Audio:       6123-59150-0024.flac
+  Target:      'it is easy to see why dostoevsky has become a popular author'
+  Prediction:  'he is easy to see why dosersky has become a popular author'
+  WER: 16.67% | CER: 8.33%
+Example 2:
+  Audio:       3660-6517-0013.flac
+  Target:      'the scene is wholly enchanting and such a view from some sheltered sunny corner in a garden which blazes with masses of red and golden flowers tends to feelings of inexpressible satisfaction with all things'
+  Prediction:  'the scene is wholly enchanting in such a view from some sheltered sunny corner and a garden which blazes with masses of red and golden flowers tens to feelings of inexpressible satisfaction with all things'
+  WER: 8.57% | CER: 2.43%
+Example 3:
+  Audio:       1650-167613-0009.flac
+  Target:      'why so asked pierre'
+  Prediction:  'why so ask the peer'
+  WER: 75.00% | CER: 36.84%
+--
+================================================================================
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [00:17<00:00,  5.23it/s]
+test: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 92/92 [00:18<00:00,  5.09it/s]
+train: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉| 8779/8780 [35:56<00:00,  4.07it/s]
+val: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 90/90 [03:14<00:00,  2.16s/it]
+train:  79%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                                        | 6914/8780 [28:07<07:35,  4.10it/s]
+Logged spectrograms: original shape torch.Size([32, 128, 154]), augmented shape torch.Size([32, 128, 154])
+Logging predictions for test at epoch 30
+================================================================================
+[TEST] Epoch 30: Logged 10 predictions (sampled from 2939 total) | Avg WER: 15.34% | Avg CER: 7.47%
+Prediction Examples for TEST (Epoch 30):
+Example 1:
+  Audio:       5484-24318-0001.flac
+  Target:      'to offer resistance would have been madness for even hermon perceived by the loud clanking of weapons around them the greatly superior power of the enemy and they were acting by the orders of the king to the prison near the place of execution'
+  Prediction:  'to offer resistance would have been madness for even heron perceived by the law clanking of weapons round them dequa superior power of the enemy and they were acting by the orders of the king to the prisoner near the place of execution'
+  WER: 13.64% | CER: 6.61%
+Example 2:
+  Audio:       3997-180297-0025.flac
+  Target:      'marguerite drew the letter from her bosom and handing it to me with a smile of infinite sweetness said'
+  Prediction:  'marguerite drew the letter from her bosom and handing it to me with a smile infinite sweetness said'
+  WER: 5.26% | CER: 2.94%
+Example 3:
+  Audio:       1998-29454-0026.flac
+  Target:      'he took out of his pocket a new envelope a new sheet of paper and a new pencil ready sharpened by machinery'
+  Prediction:  'he took out of his pocket in near envelope a new she of paper and a new pencil ready sharpened by machinery'
+  WER: 13.64% | CER: 5.61%
+--
+================================================================================
+    epoch          : 30
+    loss           : 0.21168770872056483
+    grad_norm      : 2.124017118513584
+    val_loss       : 0.8426127109262679
+    val_CER_(Argmax): 0.09343906872935782
+    val_WER_(Argmax): 0.18627967112295116
+    val_CER_(BeamSearch): 0.09198959294551502
+    val_WER_(BeamSearch): 0.18447420417445584
+    test_loss      : 0.904634169910265
+    test_CER_(Argmax): 0.10058497569505156
+    test_WER_(Argmax): 0.20340543662499985
+    test_CER_(BeamSearch): 0.09950345229915288
+    test_WER_(BeamSearch): 0.20192354171357585
+Saving checkpoint: /home/humtech/dla_vals/ASR/saved_bpe/testing/checkpoint-epoch30.pth ...
+Train Epoch: 31 [0/8780 (0%)] Loss: 0.188305
+Logged spectrograms: original shape torch.Size([32, 128, 1348]), augmented shape torch.Size([32, 128, 1348])
+Train Epoch: 31 [200/8780 (2%)] Loss: 0.251493
+Train Epoch: 31 [400/8780 (5%)] Loss: 0.238182
+Train Epoch: 31 [600/8780 (7%)] Loss: 0.189075
+Train Epoch: 31 [800/8780 (9%)] Loss: 0.202603
+Train Epoch: 31 [1000/8780 (11%)] Loss: 0.162716
+Train Epoch: 31 [1200/8780 (14%)] Loss: 0.184363
+Train Epoch: 31 [1400/8780 (16%)] Loss: 0.273897
+Train Epoch: 31 [1600/8780 (18%)] Loss: 0.254554
+Train Epoch: 31 [1800/8780 (21%)] Loss: 0.252358
+Train Epoch: 31 [2000/8780 (23%)] Loss: 0.203667
+Train Epoch: 31 [2200/8780 (25%)] Loss: 0.276069
+Train Epoch: 31 [2400/8780 (27%)] Loss: 0.284503
+Train Epoch: 31 [2600/8780 (30%)] Loss: 0.252631
+Train Epoch: 31 [2800/8780 (32%)] Loss: 0.163795
+Train Epoch: 31 [3000/8780 (34%)] Loss: 0.171418
+Train Epoch: 31 [3200/8780 (36%)] Loss: 0.224082
+Train Epoch: 31 [3400/8780 (39%)] Loss: 0.212730
+Train Epoch: 31 [3600/8780 (41%)] Loss: 0.225165
+Train Epoch: 31 [3800/8780 (43%)] Loss: 0.218075
+Train Epoch: 31 [4000/8780 (46%)] Loss: 0.214824
+Train Epoch: 31 [4200/8780 (48%)] Loss: 0.199140
+Train Epoch: 31 [4400/8780 (50%)] Loss: 0.176010
+Train Epoch: 31 [4600/8780 (52%)] Loss: 0.213085
+Train Epoch: 31 [4800/8780 (55%)] Loss: 0.216287
+Train Epoch: 31 [5000/8780 (57%)] Loss: 0.243543
+Train Epoch: 31 [5200/8780 (59%)] Loss: 0.212874
+Train Epoch: 31 [5400/8780 (62%)] Loss: 0.209075
+Train Epoch: 31 [5600/8780 (64%)] Loss: 0.255990
+Train Epoch: 31 [5800/8780 (66%)] Loss: 0.138722
+Train Epoch: 31 [6000/8780 (68%)] Loss: 0.218393
+Train Epoch: 31 [6200/8780 (71%)] Loss: 0.180664
+Train Epoch: 31 [6400/8780 (73%)] Loss: 0.219770
+Train Epoch: 31 [6600/8780 (75%)] Loss: 0.246274
+Train Epoch: 31 [6800/8780 (77%)] Loss: 0.256999
+Saving model on keyboard interrupt
+Saving checkpoint: /home/humtech/dla_vals/ASR/saved_bpe/testing/checkpoint-epoch31.pth ...
