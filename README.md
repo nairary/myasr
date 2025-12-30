@@ -4,7 +4,7 @@
   <a href="#about">About</a> •
   <a href="#installation">Installation</a> •
   <a href="#how-to-use">How To Use</a> •
-  <a href="#hreport">Report</a> •
+  <a href="#report">Report</a> •
   <a href="#logs">Logs</a> •
   <a href="#license">License</a>
 </p>
