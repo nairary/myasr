@@ -11,7 +11,7 @@
 
 ## About
 
-This repository is my project of DLA course in HSE masters programm "AI". I've implemented a CTC-conformer ASR model based on [this](https://arxiv.org/abs/2005.08100) paper
+This repository is my project from DLA course of HSE masters programm "AI". I've implemented a CTC-conformer ASR model based on [this](https://arxiv.org/abs/2005.08100) paper
 
 See the task assignment [here](https://github.com/NickKar30/DLA-HSE-AI-masters-course/tree/main/hw/hw2).
 
