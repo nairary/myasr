@@ -1,78 +1,62 @@
-# Automatic Speech Recognition (ASR) with PyTorch
+# Automatic Speech Recognition CTC-Conformer model with Pytorch
 
 <p align="center">
   <a href="#about">About</a> •
   <a href="#installation">Installation</a> •
   <a href="#how-to-use">How To Use</a> •
-  <a href="#credits">Credits</a> •
-  <a href="#license">License</a>
+  <a href="#hreport">Report</a> •
+  <a href="#logs">Logs</a> •
+  <a href="#license">License</a> •
 </p>
 
 ## About
 
-This repository contains a template for solving ASR task with PyTorch. This template branch is a part of the [HSE DLA course](https://github.com/markovka17/dla) ASR homework. Some parts of the code are missing (or do not follow the most optimal design choices...) and students are required to fill these parts themselves (as well as writing their own models, etc.).
+This repository is my project of DLA course in HSE masters programm "AI". I've implemented a CTC-conformer ASR model based on [this](https://arxiv.org/abs/2005.08100) paper
 
-See the task assignment [here](https://github.com/markovka17/dla/tree/2024/hw1_asr).
+See the task assignment [here](https://github.com/NickKar30/DLA-HSE-AI-masters-course/tree/main/hw/hw2).
 
 ## Installation
 
-Follow these steps to install the project:
+There are 2 ways, you can download and execute [demo notebook](https://github.com/nairary/myasr/blob/master/demo.ipynb) 
 
-0. (Optional) Create and activate new environment using [`conda`](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html) or `venv` ([`+pyenv`](https://github.com/pyenv/pyenv)).
-
-   a. `conda` version:
-
-   ```bash
-   # create env
-   conda create -n project_env python=PYTHON_VERSION
-
-   # activate env
-   conda activate project_env
-   ```
-
-   b. `venv` (`+pyenv`) version:
-
-   ```bash
-   # create env
-   ~/.pyenv/versions/PYTHON_VERSION/bin/python3 -m venv project_env
-
-   # alternatively, using default python version
-   python3 -m venv project_env
-
-   # activate env
-   source project_env/bin/activate
-   ```
-
-1. Install all required packages
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Install `pre-commit`:
-   ```bash
-   pre-commit install
-   ```
-
-## How To Use
-
-To train a model, run the following command:
-
+or clone repository manualy and execute [download_pretrained.py](https://github.com/nairary/myasr/blob/master/download_pretrained.py) script from its root with 
 ```bash
-python3 train.py -cn=CONFIG_NAME HYDRA_CONFIG_ARGUMENTS
+# installing dependencies
+python -r requirements.txt
+
+# dowloading model weights
+python downloan_pretrained.py
 ```
 
-Where `CONFIG_NAME` is a config from `src/configs` and `HYDRA_CONFIG_ARGUMENTS` are optional arguments.
+## How to Use
 
-To run inference (evaluate the model or save predictions):
-
+To train models you need to execute train.py from root of the folder, this project supports hydra for configs
+### Some examples
 ```bash
-python3 inference.py HYDRA_CONFIG_ARGUMENTS
+# You can specife all parameters you want via cli for train/inference like this
+python train.py trainer.save_path="new/save/path" \
+datasets="hew_dataset" \
++save_dir="there/were/no/parameter/like/this/but/you/added/it/with/+/symbol"
+
+# Or use already existing config like this:
+python train.py -cn example
+
+# You can combine both ways:
+python train.py -cn example \
+trainer.save_path="new/save/path" \
+datasets="hew_dataset" \
++save_dir="there/were/no/parameter/like/this/but/you/added/it/with/+/symbol"
+
+#Take a look at configs, there are many parameters you may need to configure!
 ```
 
-## Credits
+## Report
 
-This repository is based on a [PyTorch Project Template](https://github.com/Blinorot/pytorch_project_template).
+I've made a [report](https://wandb.ai/aavalsamakin-hse-university/asr/reports/ASR-Report--VmlldzoxNTUwMDU0Mg?accessToken=yyp8q5ryly4k7bynwt0ll1z5rwilznu7mbryq2tik5k6exdmlf912j8b44ne3ch2) about procces of training this model, take a look!
+
+## Logs
+
+You may want to take a look on a training logs of the final model 
 
 ## License
 
