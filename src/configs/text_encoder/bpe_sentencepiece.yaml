@@ -1,0 +1,2 @@
+_target_: src.text_encoder.BPETokenTextEncoder
+model_path: "bpe.model"

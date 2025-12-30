@@ -1,0 +1,49 @@
+defaults:
+  - model: conformer_small
+  - writer: wandb
+  - metrics: example
+  - datasets: librispeech
+  - dataloader: example
+  - transforms: example_only_instance
+  - _self_
+
+name: "kaggle_baseline"
+
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 5e-4  # Increased from 1e-4 to 5e-4 for faster convergence
+  weight_decay: 1e-6
+
+lr_scheduler:
+  _target_: torch.optim.lr_scheduler.OneCycleLR
+  max_lr: 5e-4  # Match optimizer lr
+  pct_start: 0.3  # Increased from 0.2 to 0.3 for longer warmup
+  steps_per_epoch: ${trainer.epoch_len}
+  epochs: ${trainer.n_epochs}
+  anneal_strategy: cos
+
+loss_function:
+  _target_: src.loss.CTCLossWrapper
+
+text_encoder:
+  _target_: src.text_encoder.CTCTextEncoder
+
+trainer:
+  log_predictions_every: 10  # Log predictions every N epochs
+  examples_to_log: 10        # Number of examples to log per phase (train/val/test)
+  log_step: 50
+  n_epochs: 300
+  epoch_len: 200
+  device_tensors: 
+    - spectrogram
+    - text_encoded
+    - text_encoded_length
+  resume_from: null
+  device: auto
+  override: True
+  monitor: "min val_WER_(Argmax)"
+  save_period: 5
+  early_stop: 50
+  save_dir: "saved"
+  seed: 42
+  max_grad_norm: 5.0  # Reduced from 10.0 to 5.0 for better gradient stability

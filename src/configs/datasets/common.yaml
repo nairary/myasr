@@ -1,0 +1,7 @@
+test:
+  _target_: src.datasets.CommonVoiceDataset
+  max_audio_length: null
+  max_text_length: null
+  limit: null
+  split: "test"
+  instance_transforms: ${transforms.instance_transforms.inference}

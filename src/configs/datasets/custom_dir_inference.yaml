@@ -1,0 +1,5 @@
+test:
+  _target_: src.datasets.CustomDirAudioDataset
+  audio_dir: "custom_dir/audio" # default, will be overridden
+  transcription_dir: custom_dir/transcriptions
+  instance_transforms: ${transforms.instance_transforms.inference}

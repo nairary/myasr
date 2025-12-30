@@ -1,0 +1,25 @@
+train:
+  get_spectrogram:
+    _target_: torchaudio.transforms.MelSpectrogram
+    sample_rate: 16000
+  audio:
+    _target_: torchvision.transforms.v2.Compose
+    transforms:
+      # 1) Gain
+      - _target_: src.transforms.wav_augs.Gain
+        min_gain_in_db: -6.0
+        max_gain_in_db: 6.0
+        p: 0.5
+      # 2) Polarity inversion
+      - _target_: src.transforms.wav_augs.PolarityInversion
+        p: 0.2
+      # 3) Small time shift
+      - _target_: src.transforms.wav_augs.Shift
+        min_shift: -0.05
+        max_shift: 0.05
+        p: 0.3
+
+inference:
+  get_spectrogram:
+    _target_: torchaudio.transforms.MelSpectrogram
+    sample_rate: 16000

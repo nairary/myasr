@@ -1,0 +1,8 @@
+_target_: src.model.ConformerSmall
+n_feats: 128
+d_model: 256
+n_layers: 12
+n_heads: 4
+conv_kernel_size: 31
+dropout: 0.1
+ff_expansion_factor: 4

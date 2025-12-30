@@ -1,0 +1,4 @@
+defaults:
+  - instance_transforms: min_risk_augs
+  - batch_transforms: example_spec_augment
+  - _self_

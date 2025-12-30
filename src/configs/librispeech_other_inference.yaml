@@ -1,0 +1,19 @@
+defaults:
+  - model: conformer_small
+  - metrics: example
+  - datasets: librispeech_other_inference
+  - dataloader: example
+  - transforms: example_only_instance
+  - _self_
+text_encoder:
+  _target_: src.text_encoder.BPETokenTextEncoder
+  model_path: "saved/bpe.model"
+inferencer:
+  device_tensors: 
+    - spectrogram
+    - text_encoded
+    - text_encoded_length # which tensors should be on device (ex. GPU)
+  device: auto # device name or "auto"
+  save_path: "librispeech_other_inference" # any name here, can be a dataset name
+  seed: 1
+  from_pretrained: "saved/model_best.pth" # path to the pretrained model

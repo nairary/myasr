@@ -1,0 +1,63 @@
+defaults:
+  - model: conformer_small
+  - writer: wandb
+  - metrics: example
+  - datasets: librispeech
+  - dataloader: example
+  - transforms: example_both
+  - _self_
+
+name: "kaggle_train_300ep_bpe"
+
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 5e-4
+  weight_decay: 1e-6
+
+lr_scheduler:
+  _target_: torch.optim.lr_scheduler.OneCycleLR
+  max_lr: 5e-4
+  pct_start: 0.1
+  steps_per_epoch: ${trainer.epoch_len}
+  epochs: ${trainer.n_epochs}
+  anneal_strategy: cos
+
+loss_function:
+  _target_: src.loss.CTCLossWrapper
+
+text_encoder:
+  _target_: src.text_encoder.BPETokenTextEncoder
+  model_path: "data/bpe_models/bpe_clean100.model"
+
+model:
+  _target_: src.model.ConformerSmall
+  n_feats: 128
+  d_model: 256
+  n_layers: 12
+  n_heads: 4
+  conv_kernel_size: 31
+  dropout: 0.1
+  ff_expansion_factor: 4
+  n_tokens: 801
+
+trainer:
+  mixed_precision: true
+  log_predictions_every: 10
+  log_beam_search_every: 20
+  examples_to_log: 10
+  log_step: 50
+  n_epochs: 300
+  epoch_len: 688
+  device_tensors: 
+    - spectrogram
+    - text_encoded
+    - text_encoded_length
+  resume_from: null
+  device: auto
+  override: true
+  monitor: "min val_WER_(Argmax)"
+  save_period: 10
+  early_stop: 50
+  save_dir: "saved_bpe2"
+  seed: 42
+  max_grad_norm: 10.0

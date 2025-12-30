@@ -1,0 +1,13 @@
+train: []
+inference:
+  - _target_: src.metrics.ArgmaxCERMetric
+    name: "CER_(Argmax)"
+  - _target_: src.metrics.ArgmaxWERMetric
+    name: "WER_(Argmax)"
+  
+  - _target_: src.metrics.CTCBeamSearchCERMetric
+    name: "CER_(BeamSearch)"
+    beam_size: 5
+  - _target_: src.metrics.CTCBeamSearchWERMetric
+    name: "WER_(BeamSearch)"
+    beam_size: 5
