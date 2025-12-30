@@ -25,7 +25,7 @@ or clone repository manualy and execute [download_pretrained.py](https://github.
 pip install -r requirements.txt
 
 # dowloading model weights
-python downloan_pretrained.py
+python download_pretrained.py
 ```
 
 ## How to Use
