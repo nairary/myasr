@@ -49,6 +49,18 @@ datasets="hew_dataset" \
 
 #Take a look at configs, there are many parameters you may need to configure!
 ```
+### Inference
+
+I've made some configs for fast inference so you can use them!
+
+```bash
+# For librispeech-test-clean
+python inference.py -cn librispeech_clean_inference
+
+# For librispeech-test-other
+python inference.py -cn librispeech_other_inference
+```
+There are more in demo [notebook](https://github.com/nairary/myasr/blob/master/demo.ipynb)!
 
 ## Report
 
