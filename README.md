@@ -22,7 +22,7 @@ There are 2 ways, you can download and execute [demo notebook](https://github.co
 or clone repository manualy and execute [download_pretrained.py](https://github.com/nairary/myasr/blob/master/download_pretrained.py) script from its root with 
 ```bash
 # installing dependencies
-python -r requirements.txt
+pip install -r requirements.txt
 
 # dowloading model weights
 python downloan_pretrained.py
